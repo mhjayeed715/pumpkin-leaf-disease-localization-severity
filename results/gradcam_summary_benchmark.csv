@@ -1,0 +1,3 @@
+Model,Pilot_Acc (%),Pointing_Game_Hit_Rate (%),Energy_Inside_Lesion_EIL (%),Energy_Inside_Leaf (%),Binarized_Dice
+ResNet-50,99.00%,50.00%,33.35% ± 20.80%,83.33%,0.3806
+DenseNet-121,95.00%,41.25%,32.37% ± 19.91%,83.78%,0.3963

@@ -1,0 +1,8 @@
+comparison,W_statistic,p_raw,p_holm_bonferroni,significant_005,mean_diff_pp,ci95_lo,ci95_hi
+B_raw vs A_raw,267.0,0.441291,0.882581,NO,-0.0404,-0.1633,0.0783
+B_raw vs C_raw,282.0,0.598784,0.882581,NO,-0.8176,-4.2586,2.7775
+B_raw vs D_raw,108.0,0.000412,0.001649,YES,-9.8328,-14.9638,-4.7965
+B_raw vs B_gated,0.0,0.027708,0.083124,NO,0.8216,0.2087,1.5959
+B_gated vs A_gated,195.0,0.626597,0.859935,NO,-0.0306,-0.1538,0.0884
+B_gated vs C_gated,181.0,0.429968,0.859935,NO,-0.993,-4.3975,2.589
+B_gated vs D_gated,87.0,0.004775,0.014325,YES,-7.275,-12.0139,-2.7885

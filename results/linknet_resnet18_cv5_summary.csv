@@ -1,0 +1,2 @@
+Model,Leaf_Dice,Leaf_IoU,Lesion_Dice_Dis,Lesion_Dice_All,Severity_MAE_Dis,Severity_MAE_All,Severity_R2_Dis,Severity_R2_All
+LinkNet_ResNet18,0.8957 ± 0.0209,0.8236 ± 0.0307,0.6242 ± 0.0335,0.4994 ± 0.0268,6.73% ± 1.05%,6.14% ± 1.17%,0.7598,0.8363

@@ -1,0 +1,2 @@
+Model,Parameters,Input_Size,Precision,Recall,mAP50,mAP50_95
+YOLO11n,2.6M,640x640,0.9974 ± 0.0001,1.0000 ± 0.0000,0.9950 ± 0.0000,0.9875 ± 0.0114

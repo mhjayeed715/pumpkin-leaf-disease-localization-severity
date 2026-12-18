@@ -1,0 +1,2 @@
+Model,Leaf_Dice,Leaf_IoU,Lesion_Dice_Dis,Lesion_Dice_All,Severity_MAE_Dis,Severity_MAE_All,Severity_R2_Dis,Severity_R2_All
+TwoStage_UNet_Cascade,0.9027 ± 0.0159,0.8356 ± 0.0203,0.6191 ± 0.0578,0.4953 ± 0.0463,7.15% ± 1.57%,6.10% ± 1.39%,0.7045,0.8069

@@ -1,0 +1,2 @@
+Model,Parameters,Input_Size,Precision,Recall,mAP50,mAP50_95
+RT-DETR-L,32M,640x640,0.9781 ± 0.0414,0.9552 ± 0.0725,0.9704 ± 0.0329,0.9682 ± 0.0347
