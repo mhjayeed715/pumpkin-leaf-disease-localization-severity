@@ -1,0 +1,1692 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "leaf",
+      "points": [
+        [
+          526.4227309547692,
+          597.2223510742188
+        ],
+        [
+          346.7875380836755,
+          596.021484375
+        ],
+        [
+          290.54949163004335,
+          584.5412884389659
+        ],
+        [
+          214.05131710243478,
+          555.7516528640596
+        ],
+        [
+          180.73759593718592,
+          503.9303088292279
+        ],
+        [
+          149.53975060808955,
+          409.14776611328125
+        ],
+        [
+          171.07798913348017,
+          356.5732727050781
+        ],
+        [
+          244.00250390398799,
+          305.497802734375
+        ],
+        [
+          358.0819716774255,
+          308.9328308105469
+        ],
+        [
+          227.75344994890986,
+          284.7512512207031
+        ],
+        [
+          159.8907180153161,
+          202.61398315429688
+        ],
+        [
+          156.09187463152705,
+          166.5863494873047
+        ],
+        [
+          178.29507592547236,
+          122.7903823852539
+        ],
+        [
+          216.10211327898799,
+          73.597412109375
+        ],
+        [
+          280.406800778988,
+          26.9020938873291
+        ],
+        [
+          461.3738723121911,
+          16.248628616333008
+        ],
+        [
+          556.1129165016442,
+          36.39178466796875
+        ],
+        [
+          581.320130857113,
+          62.18461608886719
+        ],
+        [
+          614.3931413832219,
+          129.21617310519048
+        ],
+        [
+          740.5472681347768,
+          291.9475318734683
+        ],
+        [
+          738.6706613095466,
+          368.92130925896146
+        ],
+        [
+          565.198304685238,
+          522.693603515625
+        ],
+        [
+          544.3612261693082,
+          598.1484381350153
+        ]
+      ],
+      "group_id": null,
+      "description": "sam2_verified_leaf",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          241.0,
+          560.0
+        ],
+        [
+          241.0,
+          563.0
+        ],
+        [
+          256.0,
+          568.0
+        ],
+        [
+          255.0,
+          560.0
+        ],
+        [
+          252.0,
+          556.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          260.0,
+          523.0
+        ],
+        [
+          252.0,
+          520.0
+        ],
+        [
+          240.0,
+          528.0
+        ],
+        [
+          237.0,
+          535.0
+        ],
+        [
+          228.0,
+          541.0
+        ],
+        [
+          225.0,
+          557.0
+        ],
+        [
+          236.0,
+          561.0
+        ],
+        [
+          234.0,
+          554.0
+        ],
+        [
+          236.0,
+          549.0
+        ],
+        [
+          241.0,
+          544.0
+        ],
+        [
+          246.0,
+          534.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          636.0,
+          457.0
+        ],
+        [
+          630.0,
+          459.0
+        ],
+        [
+          631.0,
+          462.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          314.0,
+          457.0
+        ],
+        [
+          313.0,
+          461.0
+        ],
+        [
+          315.0,
+          465.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          314.0,
+          418.0
+        ],
+        [
+          309.0,
+          419.0
+        ],
+        [
+          308.0,
+          422.0
+        ],
+        [
+          314.0,
+          421.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          330.0,
+          402.0
+        ],
+        [
+          332.0,
+          404.0
+        ],
+        [
+          335.0,
+          403.0
+        ],
+        [
+          333.0,
+          401.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          353.0,
+          397.0
+        ],
+        [
+          351.0,
+          397.0
+        ],
+        [
+          347.0,
+          403.0
+        ],
+        [
+          352.0,
+          405.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          330.0,
+          391.0
+        ],
+        [
+          335.0,
+          390.0
+        ],
+        [
+          332.0,
+          389.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          257.0,
+          381.0
+        ],
+        [
+          258.0,
+          388.0
+        ],
+        [
+          265.0,
+          384.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          321.0,
+          379.0
+        ],
+        [
+          320.0,
+          392.0
+        ],
+        [
+          317.0,
+          397.0
+        ],
+        [
+          321.0,
+          401.0
+        ],
+        [
+          328.0,
+          398.0
+        ],
+        [
+          328.0,
+          393.0
+        ],
+        [
+          325.0,
+          391.0
+        ],
+        [
+          324.0,
+          383.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          301.0,
+          361.0
+        ],
+        [
+          300.0,
+          365.0
+        ],
+        [
+          303.0,
+          365.0
+        ],
+        [
+          303.0,
+          362.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          346.0,
+          344.0
+        ],
+        [
+          344.0,
+          342.0
+        ],
+        [
+          339.0,
+          342.0
+        ],
+        [
+          335.0,
+          351.0
+        ],
+        [
+          321.0,
+          355.0
+        ],
+        [
+          318.0,
+          353.0
+        ],
+        [
+          319.0,
+          345.0
+        ],
+        [
+          314.0,
+          343.0
+        ],
+        [
+          314.0,
+          353.0
+        ],
+        [
+          309.0,
+          359.0
+        ],
+        [
+          322.0,
+          361.0
+        ],
+        [
+          326.0,
+          365.0
+        ],
+        [
+          327.0,
+          371.0
+        ],
+        [
+          327.0,
+          366.0
+        ],
+        [
+          333.0,
+          359.0
+        ],
+        [
+          334.0,
+          355.0
+        ],
+        [
+          345.0,
+          347.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          364.0,
+          326.0
+        ],
+        [
+          361.0,
+          330.0
+        ],
+        [
+          353.0,
+          334.0
+        ],
+        [
+          348.0,
+          341.0
+        ],
+        [
+          352.0,
+          341.0
+        ],
+        [
+          356.0,
+          335.0
+        ],
+        [
+          363.0,
+          335.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          312.0,
+          319.0
+        ],
+        [
+          314.0,
+          324.0
+        ],
+        [
+          319.0,
+          320.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          334.0,
+          314.0
+        ],
+        [
+          331.0,
+          315.0
+        ],
+        [
+          333.0,
+          319.0
+        ],
+        [
+          335.0,
+          316.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          311.0,
+          312.0
+        ],
+        [
+          300.0,
+          313.0
+        ],
+        [
+          298.0,
+          317.0
+        ],
+        [
+          291.0,
+          318.0
+        ],
+        [
+          291.0,
+          321.0
+        ],
+        [
+          296.0,
+          325.0
+        ],
+        [
+          300.0,
+          317.0
+        ],
+        [
+          311.0,
+          317.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          312.0,
+          309.0
+        ],
+        [
+          313.0,
+          311.0
+        ],
+        [
+          317.0,
+          311.0
+        ],
+        [
+          320.0,
+          314.0
+        ],
+        [
+          320.0,
+          317.0
+        ],
+        [
+          322.0,
+          309.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          280.0,
+          309.0
+        ],
+        [
+          283.0,
+          317.0
+        ],
+        [
+          288.0,
+          317.0
+        ],
+        [
+          297.0,
+          311.0
+        ],
+        [
+          297.0,
+          309.0
+        ],
+        [
+          291.0,
+          308.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          441.0,
+          262.0
+        ],
+        [
+          436.0,
+          264.0
+        ],
+        [
+          440.0,
+          267.0
+        ],
+        [
+          442.0,
+          265.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          445.0,
+          249.0
+        ],
+        [
+          444.0,
+          252.0
+        ],
+        [
+          446.0,
+          253.0
+        ],
+        [
+          447.0,
+          251.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          339.0,
+          246.0
+        ],
+        [
+          336.0,
+          251.0
+        ],
+        [
+          345.0,
+          255.0
+        ],
+        [
+          347.0,
+          263.0
+        ],
+        [
+          362.0,
+          281.0
+        ],
+        [
+          364.0,
+          288.0
+        ],
+        [
+          366.0,
+          288.0
+        ],
+        [
+          371.0,
+          282.0
+        ],
+        [
+          371.0,
+          276.0
+        ],
+        [
+          363.0,
+          277.0
+        ],
+        [
+          359.0,
+          269.0
+        ],
+        [
+          355.0,
+          267.0
+        ],
+        [
+          352.0,
+          259.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          362.0,
+          239.0
+        ],
+        [
+          358.0,
+          239.0
+        ],
+        [
+          358.0,
+          246.0
+        ],
+        [
+          361.0,
+          244.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          390.0,
+          232.0
+        ],
+        [
+          389.0,
+          235.0
+        ],
+        [
+          392.0,
+          236.0
+        ],
+        [
+          393.0,
+          239.0
+        ],
+        [
+          386.0,
+          243.0
+        ],
+        [
+          380.0,
+          261.0
+        ],
+        [
+          377.0,
+          263.0
+        ],
+        [
+          377.0,
+          267.0
+        ],
+        [
+          383.0,
+          264.0
+        ],
+        [
+          386.0,
+          255.0
+        ],
+        [
+          394.0,
+          248.0
+        ],
+        [
+          397.0,
+          239.0
+        ],
+        [
+          396.0,
+          237.0
+        ],
+        [
+          393.0,
+          237.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          366.0,
+          233.0
+        ],
+        [
+          366.0,
+          239.0
+        ],
+        [
+          378.0,
+          242.0
+        ],
+        [
+          379.0,
+          239.0
+        ],
+        [
+          374.0,
+          236.0
+        ],
+        [
+          372.0,
+          232.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          559.0,
+          231.0
+        ],
+        [
+          553.0,
+          235.0
+        ],
+        [
+          553.0,
+          246.0
+        ],
+        [
+          559.0,
+          247.0
+        ],
+        [
+          561.0,
+          235.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          507.0,
+          232.0
+        ],
+        [
+          508.0,
+          235.0
+        ],
+        [
+          512.0,
+          233.0
+        ],
+        [
+          511.0,
+          231.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          320.0,
+          231.0
+        ],
+        [
+          319.0,
+          238.0
+        ],
+        [
+          321.0,
+          239.0
+        ],
+        [
+          322.0,
+          233.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          402.0,
+          229.0
+        ],
+        [
+          399.0,
+          234.0
+        ],
+        [
+          402.0,
+          234.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          467.0,
+          218.0
+        ],
+        [
+          465.0,
+          218.0
+        ],
+        [
+          450.0,
+          234.0
+        ],
+        [
+          447.0,
+          241.0
+        ],
+        [
+          459.0,
+          241.0
+        ],
+        [
+          465.0,
+          233.0
+        ],
+        [
+          471.0,
+          233.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          409.0,
+          215.0
+        ],
+        [
+          416.0,
+          214.0
+        ],
+        [
+          412.0,
+          212.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          476.0,
+          211.0
+        ],
+        [
+          472.0,
+          215.0
+        ],
+        [
+          474.0,
+          221.0
+        ],
+        [
+          478.0,
+          222.0
+        ],
+        [
+          481.0,
+          220.0
+        ],
+        [
+          479.0,
+          212.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          383.0,
+          209.0
+        ],
+        [
+          376.0,
+          214.0
+        ],
+        [
+          380.0,
+          218.0
+        ],
+        [
+          383.0,
+          227.0
+        ],
+        [
+          386.0,
+          219.0
+        ],
+        [
+          386.0,
+          214.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          485.0,
+          202.0
+        ],
+        [
+          482.0,
+          208.0
+        ],
+        [
+          484.0,
+          208.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          366.0,
+          202.0
+        ],
+        [
+          363.0,
+          209.0
+        ],
+        [
+          366.0,
+          208.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          404.0,
+          195.0
+        ],
+        [
+          391.0,
+          195.0
+        ],
+        [
+          395.0,
+          200.0
+        ],
+        [
+          393.0,
+          208.0
+        ],
+        [
+          401.0,
+          208.0
+        ],
+        [
+          401.0,
+          202.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          393.0,
+          180.0
+        ],
+        [
+          389.0,
+          180.0
+        ],
+        [
+          386.0,
+          183.0
+        ],
+        [
+          390.0,
+          186.0
+        ],
+        [
+          393.0,
+          183.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          435.0,
+          180.0
+        ],
+        [
+          429.0,
+          180.0
+        ],
+        [
+          428.0,
+          182.0
+        ],
+        [
+          433.0,
+          185.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          522.0,
+          177.0
+        ],
+        [
+          512.0,
+          184.0
+        ],
+        [
+          511.0,
+          189.0
+        ],
+        [
+          504.0,
+          196.0
+        ],
+        [
+          503.0,
+          202.0
+        ],
+        [
+          504.0,
+          218.0
+        ],
+        [
+          513.0,
+          222.0
+        ],
+        [
+          515.0,
+          226.0
+        ],
+        [
+          522.0,
+          226.0
+        ],
+        [
+          516.0,
+          220.0
+        ],
+        [
+          513.0,
+          220.0
+        ],
+        [
+          510.0,
+          215.0
+        ],
+        [
+          514.0,
+          210.0
+        ],
+        [
+          520.0,
+          207.0
+        ],
+        [
+          517.0,
+          193.0
+        ],
+        [
+          524.0,
+          183.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          565.0,
+          176.0
+        ],
+        [
+          560.0,
+          178.0
+        ],
+        [
+          557.0,
+          189.0
+        ],
+        [
+          551.0,
+          196.0
+        ],
+        [
+          550.0,
+          202.0
+        ],
+        [
+          552.0,
+          204.0
+        ],
+        [
+          559.0,
+          196.0
+        ],
+        [
+          566.0,
+          195.0
+        ],
+        [
+          571.0,
+          183.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          390.0,
+          169.0
+        ],
+        [
+          389.0,
+          171.0
+        ],
+        [
+          395.0,
+          178.0
+        ],
+        [
+          397.0,
+          176.0
+        ],
+        [
+          397.0,
+          171.0
+        ],
+        [
+          395.0,
+          169.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          572.0,
+          160.0
+        ],
+        [
+          564.0,
+          164.0
+        ],
+        [
+          565.0,
+          167.0
+        ],
+        [
+          571.0,
+          171.0
+        ],
+        [
+          573.0,
+          166.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          456.0,
+          143.0
+        ],
+        [
+          455.0,
+          148.0
+        ],
+        [
+          458.0,
+          152.0
+        ],
+        [
+          461.0,
+          145.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          451.0,
+          125.0
+        ],
+        [
+          451.0,
+          127.0
+        ],
+        [
+          455.0,
+          126.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          358.0,
+          117.0
+        ],
+        [
+          357.0,
+          123.0
+        ],
+        [
+          352.0,
+          125.0
+        ],
+        [
+          352.0,
+          127.0
+        ],
+        [
+          358.0,
+          125.0
+        ],
+        [
+          360.0,
+          121.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          478.0,
+          115.0
+        ],
+        [
+          476.0,
+          118.0
+        ],
+        [
+          478.0,
+          124.0
+        ],
+        [
+          484.0,
+          120.0
+        ],
+        [
+          484.0,
+          118.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          455.0,
+          106.0
+        ],
+        [
+          453.0,
+          105.0
+        ],
+        [
+          452.0,
+          108.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          358.0,
+          64.0
+        ],
+        [
+          356.0,
+          66.0
+        ],
+        [
+          358.0,
+          72.0
+        ],
+        [
+          361.0,
+          70.0
+        ]
+      ],
+      "group_id": null,
+      "description": "auto_deeplab_teacher_seeded",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "lesion",
+      "points": [
+        [
+          521.4998168945312,
+          295.99981689453125
+        ],
+        [
+          518.5001831054688,
+          295.99981689453125
+        ],
+        [
+          517.0001831054688,
+          294.49981689453125
+        ],
+        [
+          517.0001831054688,
+          291.5001525878906
+        ],
+        [
+          520.5,
+          289.0003356933594
+        ],
+        [
+          522.9998168945312,
+          291.5001525878906
+        ],
+        [
+          522.9998168945312,
+          294.49981689453125
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "BLS_OPT3_0380_Bacterial Leaf Spot (380).jpg",
+  "imageData": null,
+  "imageHeight": 599,
+  "imageWidth": 800
+}

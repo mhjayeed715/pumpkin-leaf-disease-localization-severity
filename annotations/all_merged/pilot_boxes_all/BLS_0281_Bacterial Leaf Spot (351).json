@@ -1,0 +1,27 @@
+{
+  "version": "5.11.4",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "target_leaf",
+      "points": [
+        [
+          197.0,
+          59.0
+        ],
+        [
+          689.0,
+          523.0
+        ]
+      ],
+      "group_id": null,
+      "description": "pilot_leaf_mask_bbox",
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "BLS_0281_Bacterial Leaf Spot (351).jpg",
+  "imageData": null,
+  "imageHeight": 599,
+  "imageWidth": 800
+}
