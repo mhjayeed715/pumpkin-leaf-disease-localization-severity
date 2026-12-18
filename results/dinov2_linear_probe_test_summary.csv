@@ -1,0 +1,2 @@
+Model,Backbone,Trainable_Params,Test_Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Weighted_F1
+DINOv2-ViT-S/14 (Frozen Probe),ViT-Small (DINOv2),"1,925",0.775,0.7899743589743589,0.775,0.7739757590800033,0.7739757590800032

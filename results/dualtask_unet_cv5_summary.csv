@@ -1,0 +1,2 @@
+Model,Leaf_Dice,Leaf_IoU,Lesion_Dice_Dis,Lesion_Dice_All,Severity_MAE_Dis,Severity_MAE_All,Severity_R2_Dis,Severity_R2_All
+DualTaskUNet,0.9023 ± 0.0217,0.8372 ± 0.0332,0.6768 ± 0.0347,0.5414 ± 0.0278,7.42% ± 1.47%,8.47% ± 2.51%,0.6914,0.6785

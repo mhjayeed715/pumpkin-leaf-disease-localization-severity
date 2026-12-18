@@ -1,0 +1,2 @@
+Model,Leaf_Dice,Leaf_IoU,Lesion_Dice_Dis,Lesion_Dice_All,Severity_MAE_Dis,Severity_MAE_All,Severity_R2_Dis,Severity_R2_All
+DeepLabV3Plus,0.8970 ± 0.0199,0.8274 ± 0.0256,0.6008 ± 0.0436,0.4807 ± 0.0348,7.09% ± 1.67%,6.24% ± 1.41%,0.7436,0.8277

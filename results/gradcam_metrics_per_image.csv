@@ -1,0 +1,201 @@
+filename,class_code,is_healthy,model,pred_class,true_class,correct,pointing_hit,eil,eil_leaf,bin_dice,bin_iou
+BLS_0010_Bacterial Leaf Spot (107).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.00494671193882823,0.6238123,0.009456409,0.0047506667
+BLS_0010_Bacterial Leaf Spot (107).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.004845549818128347,0.70356077,0.015575221,0.007848733
+BLS_0034_Bacterial Leaf Spot (129).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.008501853793859482,0.7817471,0.014431239,0.0072680633
+BLS_0034_Bacterial Leaf Spot (129).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.009049731306731701,0.7415718,0.019557307,0.00987522
+BLS_0043_Bacterial Leaf Spot (137).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.016474304720759392,0.6554008,0.041030746,0.020945068
+BLS_0043_Bacterial Leaf Spot (137).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.013892771676182747,0.6349858,0.026672281,0.013516397
+BLS_0057_Bacterial Leaf Spot (15).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.002548737684264779,0.82815474,0.006784452,0.0034037726
+BLS_0057_Bacterial Leaf Spot (15).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0022080012131482363,0.7361324,0.006437768,0.0032292788
+BLS_0073_Bacterial Leaf Spot (164).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.006087991409003735,0.6021226,0.016329743,0.008232085
+BLS_0073_Bacterial Leaf Spot (164).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0055040293373167515,0.60508287,0.011917515,0.005994477
+BLS_0085_Bacterial Leaf Spot (175).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.047963015735149384,0.7241044,0.09474907,0.049730495
+BLS_0085_Bacterial Leaf Spot (175).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0525292344391346,0.7233796,0.12007874,0.06387435
+BLS_0094_Bacterial Leaf Spot (183).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.002721450524404645,0.72082,0.0050730924,0.0025429968
+BLS_0094_Bacterial Leaf Spot (183).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0024391242768615484,0.6645839,0.0058917394,0.0029545734
+BLS_0095_Bacterial Leaf Spot (184).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.001437986153177917,0.75161725,0.0026156225,0.0013095238
+BLS_0095_Bacterial Leaf Spot (184).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.001707695540972054,0.6894728,0.004677998,0.0023444826
+BLS_0127_Bacterial Leaf Spot (212).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0006859808345325291,0.6262371,0.00088672136,0.00044355734
+BLS_0127_Bacterial Leaf Spot (212).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0008460512617602944,0.6787093,0.0005090678,0.00025459868
+BLS_0133_Bacterial Leaf Spot (218).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.33796462416648865,0.6478035,0.5589335,0.387861
+BLS_0133_Bacterial Leaf Spot (218).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.3478982150554657,0.6743033,0.69961905,0.5380109
+BLS_0210_Bacterial Leaf Spot (288).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.7161921262741089,0.7310414,0.68549585,0.5214863
+BLS_0210_Bacterial Leaf Spot (288).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.659950852394104,0.6724226,0.7598052,0.6126499
+BLS_0211_Bacterial Leaf Spot (289).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.5466610193252563,0.75401276,0.61941934,0.44866583
+BLS_0211_Bacterial Leaf Spot (289).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.5201839208602905,0.6965582,0.62087685,0.4501968
+BLS_0232_Bacterial Leaf Spot (307).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.2878095805644989,0.7229897,0.4509293,0.29109666
+BLS_0232_Bacterial Leaf Spot (307).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.2617571949958801,0.7544744,0.44520158,0.2863404
+BLS_0267_Bacterial Leaf Spot (339).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.030868494883179665,0.6060167,0.06468757,0.033424873
+BLS_0267_Bacterial Leaf Spot (339).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.03939599543809891,0.65986526,0.122838035,0.065438166
+BLS_0279_Bacterial Leaf Spot (35).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.003505709581077099,0.6748468,0.0091663785,0.0046042916
+BLS_0279_Bacterial Leaf Spot (35).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.003027905011549592,0.66929173,0.006967832,0.003496096
+BLS_0281_Bacterial Leaf Spot (351).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.08573336154222488,0.16892816,0.04243025,0.021674965
+BLS_0281_Bacterial Leaf Spot (351).jpg,BLS,False,DenseNet-121,Powdery_Mildew,Bacterial Leaf Spot,False,0.0,0.2843296527862549,0.40448216,0.21180688,0.11844743
+BLS_0330_Bacterial Leaf Spot (396).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.09239213913679123,0.6324067,0.20139283,0.11197155
+BLS_0330_Bacterial Leaf Spot (396).jpg,BLS,False,DenseNet-121,Powdery_Mildew,Bacterial Leaf Spot,False,1.0,0.07670038193464279,0.5236762,0.17095542,0.09346706
+BLS_0362_Bacterial Leaf Spot (64).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.09986622631549835,0.6991285,0.21927327,0.12313695
+BLS_0362_Bacterial Leaf Spot (64).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.09988594055175781,0.77433306,0.26053455,0.14977852
+BLS_0377_Bacterial Leaf Spot (78).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.10131681710481644,0.85911226,0.18586867,0.10245601
+BLS_0377_Bacterial Leaf Spot (78).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.10619509220123291,0.8688307,0.20244399,0.1126218
+BLS_0386_Bacterial Leaf Spot (86).jpg,BLS,False,ResNet-50,Bacterial Leaf Spot,Bacterial Leaf Spot,True,0.0,0.0807170420885086,0.4950382,0.19529106,0.10821194
+BLS_0386_Bacterial Leaf Spot (86).jpg,BLS,False,DenseNet-121,Bacterial Leaf Spot,Bacterial Leaf Spot,True,1.0,0.07620846480131149,0.47259635,0.20022455,0.11124974
+DM_0010_Downy Mildew (107).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.44345220923423767,0.8287108,0.57876515,0.40722695
+DM_0010_Downy Mildew (107).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.40872979164123535,0.8356439,0.6137984,0.44279155
+DM_0034_Downy Mildew (129).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,0.0,0.4935099184513092,0.89550203,0.57260275,0.40115163
+DM_0034_Downy Mildew (129).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.46161767840385437,0.86772525,0.6254393,0.4550103
+DM_0043_Downy Mildew (137).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.49660611152648926,0.83697796,0.5514377,0.3806793
+DM_0043_Downy Mildew (137).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.4945690929889679,0.8630105,0.58866334,0.41709635
+DM_0057_Downy Mildew (15).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.2799746096134186,0.84563136,0.38158146,0.23577426
+DM_0057_Downy Mildew (15).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.2742774784564972,0.8662104,0.46660474,0.30429515
+DM_0073_Downy Mildew (164).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.2835870087146759,0.7063409,0.3340841,0.20054078
+DM_0073_Downy Mildew (164).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.29044151306152344,0.73490113,0.42471743,0.26961347
+DM_0085_Downy Mildew (175).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.3586983382701874,0.9327559,0.4513417,0.29144046
+DM_0085_Downy Mildew (175).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.34768134355545044,0.91500735,0.46919197,0.30649957
+DM_0094_Downy Mildew (183).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.3445572555065155,0.8006635,0.5420341,0.3717742
+DM_0094_Downy Mildew (183).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.30303964018821716,0.7777528,0.51085347,0.34305117
+DM_0095_Downy Mildew (184).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.4785960912704468,0.93989104,0.5688886,0.39751524
+DM_0095_Downy Mildew (184).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.4624844789505005,0.9394699,0.62559515,0.4551753
+DM_0127_Downy Mildew (212).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.2848817706108093,0.73897916,0.3983429,0.24870673
+DM_0127_Downy Mildew (212).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.2778073847293854,0.7843143,0.44236782,0.2840002
+DM_0133_Downy Mildew (218).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,0.0,0.48150449991226196,0.8342009,0.49608192,0.32985967
+DM_0133_Downy Mildew (218).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.4045344293117523,0.7892294,0.43802556,0.28043067
+DM_0210_Downy Mildew (288).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,0.0,0.36146804690361023,0.7465162,0.51028186,0.34253588
+DM_0210_Downy Mildew (288).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.3319431245326996,0.76298755,0.5207821,0.35206586
+DM_0211_Downy Mildew (289).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.6173912882804871,0.93749076,0.6179171,0.44709122
+DM_0211_Downy Mildew (289).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.6212961673736572,0.9398014,0.60508037,0.43377435
+DM_0232_Downy Mildew (307).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,0.0,0.3482166826725006,0.8637157,0.27723977,0.16092765
+DM_0232_Downy Mildew (307).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.352333128452301,0.882322,0.32335514,0.19285844
+DM_0267_Downy Mildew (339).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.5207975506782532,0.92686224,0.6285317,0.45829105
+DM_0267_Downy Mildew (339).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.5292991399765015,0.9339661,0.63731,0.4676853
+DM_0279_Downy Mildew (35).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,0.0,0.5385810136795044,0.95228153,0.37315625,0.22937436
+DM_0279_Downy Mildew (35).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.47569507360458374,0.9233397,0.5871138,0.4155422
+DM_0281_Downy Mildew (351).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.712094783782959,0.95157623,0.66613704,0.49940437
+DM_0281_Downy Mildew (351).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,0.0,0.6020342111587524,0.94253856,0.79118156,0.6545082
+DM_0330_Downy Mildew (396).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.34538766741752625,0.90649456,0.4691855,0.30649403
+DM_0330_Downy Mildew (396).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.3758903443813324,0.913544,0.5530536,0.38222125
+DM_0362_Downy Mildew (64).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.44792965054512024,0.8914913,0.477289,0.31344685
+DM_0362_Downy Mildew (64).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.4191763699054718,0.8841021,0.5627079,0.3915056
+DM_0377_Downy Mildew (78).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.519321620464325,0.8496804,0.69408095,0.5314885
+DM_0377_Downy Mildew (78).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.511624276638031,0.8616475,0.7529978,0.6038465
+DM_0386_Downy Mildew (86).jpg,DM,False,ResNet-50,Downy Mildew,Downy Mildew,True,1.0,0.46929553151130676,0.8552747,0.5792063,0.40766388
+DM_0386_Downy Mildew (86).jpg,DM,False,DenseNet-121,Downy Mildew,Downy Mildew,True,1.0,0.4517781734466553,0.8614575,0.6087857,0.437593
+HL_0010_Healthy Leaf (107).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9846689,0.0,0.0
+HL_0010_Healthy Leaf (107).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.97696865,0.0,0.0
+HL_0034_Healthy Leaf (129).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.97972435,0.0,0.0
+HL_0034_Healthy Leaf (129).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9799122,0.0,0.0
+HL_0043_Healthy Leaf (137).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.96008736,0.0,0.0
+HL_0043_Healthy Leaf (137).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9544621,0.0,0.0
+HL_0057_Healthy Leaf (15).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.96416837,0.0,0.0
+HL_0057_Healthy Leaf (15).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9764965,0.0,0.0
+HL_0073_Healthy Leaf (164).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9538486,0.0,0.0
+HL_0073_Healthy Leaf (164).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.95114785,0.0,0.0
+HL_0085_Healthy Leaf (175).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.95520335,0.0,0.0
+HL_0085_Healthy Leaf (175).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9557702,0.0,0.0
+HL_0094_Healthy Leaf (183).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.99155,0.0,0.0
+HL_0094_Healthy Leaf (183).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9843235,0.0,0.0
+HL_0095_Healthy Leaf (184).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.99428415,0.0,0.0
+HL_0095_Healthy Leaf (184).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.99487066,0.0,0.0
+HL_0127_Healthy Leaf (212).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9535784,0.0,0.0
+HL_0127_Healthy Leaf (212).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.95722187,0.0,0.0
+HL_0133_Healthy Leaf (218).jpg,HL,True,ResNet-50,Bacterial Leaf Spot,Healthy Leaf,False,,,0.9630672,0.0,0.0
+HL_0133_Healthy Leaf (218).jpg,HL,True,DenseNet-121,Bacterial Leaf Spot,Healthy Leaf,False,,,0.9831381,0.0,0.0
+HL_0210_Healthy Leaf (288).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9836347,0.0,0.0
+HL_0210_Healthy Leaf (288).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9857122,0.0,0.0
+HL_0211_Healthy Leaf (289).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.99527556,0.0,0.0
+HL_0211_Healthy Leaf (289).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9957155,0.0,0.0
+HL_0232_Healthy Leaf (307).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9728489,0.0,0.0
+HL_0232_Healthy Leaf (307).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.98263806,0.0,0.0
+HL_0267_Healthy Leaf (339).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9409763,0.0,0.0
+HL_0267_Healthy Leaf (339).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9363266,0.0,0.0
+HL_0279_Healthy Leaf (35).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.8953535,0.0,0.0
+HL_0279_Healthy Leaf (35).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9070951,0.0,0.0
+HL_0281_Healthy Leaf (351).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.8489162,0.0,0.0
+HL_0281_Healthy Leaf (351).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.8958852,0.0,0.0
+HL_0330_Healthy Leaf (396).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.9318594,0.0,0.0
+HL_0330_Healthy Leaf (396).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9497239,0.0,0.0
+HL_0362_Healthy Leaf (64).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.98177916,0.0,0.0
+HL_0362_Healthy Leaf (64).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9857159,0.0,0.0
+HL_0377_Healthy Leaf (78).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.883527,0.0,0.0
+HL_0377_Healthy Leaf (78).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.88479215,0.0,0.0
+HL_0386_Healthy Leaf (86).jpg,HL,True,ResNet-50,Healthy Leaf,Healthy Leaf,True,,,0.8833963,0.0,0.0
+HL_0386_Healthy Leaf (86).jpg,HL,True,DenseNet-121,Healthy Leaf,Healthy Leaf,True,,,0.9041645,0.0,0.0
+MD_0010_Mosaic Disease (107).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.4078025817871094,0.8753944,0.54491484,0.37449002
+MD_0010_Mosaic Disease (107).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.37061986327171326,0.8450762,0.53590274,0.36602947
+MD_0034_Mosaic Disease (129).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.5418142676353455,0.9360361,0.3889523,0.24142818
+MD_0034_Mosaic Disease (129).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.5285547971725464,0.925734,0.37002292,0.22701111
+MD_0043_Mosaic Disease (137).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.5875346064567566,0.72370887,0.7280111,0.5723407
+MD_0043_Mosaic Disease (137).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.5701950788497925,0.7004999,0.6590698,0.4915019
+MD_0057_Mosaic Disease (15).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.6693743467330933,0.8909393,0.50933564,0.34168366
+MD_0057_Mosaic Disease (15).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.6841961741447449,0.9046125,0.64631915,0.4774531
+MD_0073_Mosaic Disease (164).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.613900363445282,0.9232024,0.36945605,0.22658454
+MD_0073_Mosaic Disease (164).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.5620337724685669,0.91898304,0.26671067,0.15387544
+MD_0085_Mosaic Disease (175).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.3410366475582123,0.9059469,0.4768584,0.31307557
+MD_0085_Mosaic Disease (175).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.33789271116256714,0.91106665,0.46378943,0.30190486
+MD_0094_Mosaic Disease (183).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.5950552821159363,0.9037237,0.6567134,0.48888558
+MD_0094_Mosaic Disease (183).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.5698961019515991,0.9087314,0.559637,0.38853884
+MD_0095_Mosaic Disease (184).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.3861132264137268,0.92690575,0.44060317,0.28254718
+MD_0095_Mosaic Disease (184).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.40513819456100464,0.93283087,0.47017455,0.30733868
+MD_0127_Mosaic Disease (212).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.5957229137420654,0.78212744,0.61966026,0.44891867
+MD_0127_Mosaic Disease (212).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.5925363302230835,0.8104504,0.70280826,0.5417921
+MD_0133_Mosaic Disease (218).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.42831850051879883,0.776547,0.40794134,0.25623512
+MD_0133_Mosaic Disease (218).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.39101916551589966,0.78228307,0.48891634,0.32355344
+MD_0210_Mosaic Disease (288).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.6133397221565247,0.9164476,0.6329935,0.4630508
+MD_0210_Mosaic Disease (288).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.585436999797821,0.8997618,0.7085211,0.54861224
+MD_0211_Mosaic Disease (289).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.3281567394733429,0.7358353,0.46407425,0.3021463
+MD_0211_Mosaic Disease (289).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.33737021684646606,0.7317332,0.4746934,0.31121176
+MD_0232_Mosaic Disease (307).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.46509888768196106,0.9132612,0.4676072,0.3051484
+MD_0232_Mosaic Disease (307).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.4765340983867645,0.90734154,0.58855796,0.41699055
+MD_0267_Mosaic Disease (339).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.41355326771736145,0.7341268,0.5493775,0.37871844
+MD_0267_Mosaic Disease (339).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.4320250451564789,0.74418014,0.55738217,0.38636854
+MD_0279_Mosaic Disease (35).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.7554488182067871,0.9192131,0.8157621,0.6888498
+MD_0279_Mosaic Disease (35).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.752315878868103,0.9220476,0.5854798,0.41390696
+MD_0281_Mosaic Disease (351).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.3106592893600464,0.8513086,0.4509815,0.29114017
+MD_0281_Mosaic Disease (351).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.2741791307926178,0.8049816,0.39163265,0.24349701
+MD_0330_Mosaic Disease (396).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.6010493040084839,0.805555,0.43206674,0.2755645
+MD_0330_Mosaic Disease (396).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.6317626237869263,0.84600824,0.6665941,0.49991837
+MD_0362_Mosaic Disease (64).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,1.0,0.6537668704986572,0.9001703,0.76975083,0.62568694
+MD_0362_Mosaic Disease (64).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,1.0,0.6445279717445374,0.8967659,0.6980851,0.5361988
+MD_0377_Mosaic Disease (78).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.1848958283662796,0.94115406,0.2328719,0.13177986
+MD_0377_Mosaic Disease (78).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.1941058188676834,0.94772565,0.27099627,0.15673551
+MD_0386_Mosaic Disease (86).jpg,MD,False,ResNet-50,Mosaic Disease,Mosaic Disease,True,0.0,0.4059016704559326,0.8494482,0.3401612,0.2049363
+MD_0386_Mosaic Disease (86).jpg,MD,False,DenseNet-121,Mosaic Disease,Mosaic Disease,True,0.0,0.42632320523262024,0.85877967,0.5080594,0.34053594
+PM_0010_Powdery_Mildew (107).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.19550202786922455,0.81586933,0.28711575,0.16762123
+PM_0010_Powdery_Mildew (107).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.19279426336288452,0.8590412,0.291865,0.17086762
+PM_0034_Powdery_Mildew (129).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.45987340807914734,0.90641755,0.44258758,0.28418136
+PM_0034_Powdery_Mildew (129).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,1.0,0.4462603032588959,0.92029333,0.29801407,0.17509784
+PM_0043_Powdery_Mildew (137).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.2689158618450165,0.80622435,0.34767708,0.21041715
+PM_0043_Powdery_Mildew (137).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.1953534632921219,0.8838027,0.20000747,0.111115724
+PM_0057_Powdery_Mildew (15).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.1866396963596344,0.88525593,0.27521247,0.15956311
+PM_0057_Powdery_Mildew (15).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.16529949009418488,0.88848436,0.17595524,0.09646431
+PM_0073_Powdery_Mildew (164).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.41264477372169495,0.89091146,0.31946427,0.19009668
+PM_0073_Powdery_Mildew (164).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.35587278008461,0.9014524,0.2817638,0.16398433
+PM_0085_Powdery_Mildew (175).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.20010145008563995,0.6392212,0.26493588,0.15269516
+PM_0085_Powdery_Mildew (175).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.2004932016134262,0.6702796,0.24249305,0.13797559
+PM_0094_Powdery_Mildew (183).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.317790687084198,0.90764326,0.38405475,0.2376657
+PM_0094_Powdery_Mildew (183).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,1.0,0.3130885362625122,0.88077945,0.3872281,0.24010098
+PM_0095_Powdery_Mildew (184).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.506946861743927,0.96845096,0.5065766,0.33920494
+PM_0095_Powdery_Mildew (184).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.4983690083026886,0.968122,0.45702645,0.2961985
+PM_0127_Powdery_Mildew (212).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.14808782935142517,0.647886,0.22488433,0.12668714
+PM_0127_Powdery_Mildew (212).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.15097549557685852,0.6645673,0.23762377,0.13483146
+PM_0133_Powdery_Mildew (218).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.19694343209266663,0.94206625,0.28370497,0.16530082
+PM_0133_Powdery_Mildew (218).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.19237826764583588,0.9493521,0.29129362,0.17047611
+PM_0210_Powdery_Mildew (288).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.1574638932943344,0.75240105,0.22602615,0.12741233
+PM_0210_Powdery_Mildew (288).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.16478566825389862,0.7671694,0.23231456,0.13142301
+PM_0211_Powdery_Mildew (289).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.17637266218662262,0.80987537,0.13864894,0.07448834
+PM_0211_Powdery_Mildew (289).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.1783377230167389,0.8538554,0.20143206,0.11199581
+PM_0232_Powdery_Mildew (307).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.25834426283836365,0.86230284,0.26472598,0.15255572
+PM_0232_Powdery_Mildew (307).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.24897964298725128,0.8551784,0.3013011,0.1773717
+PM_0267_Powdery_Mildew (339).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.4070006310939789,0.8234496,0.36914212,0.22634843
+PM_0267_Powdery_Mildew (339).jpg,PM,False,DenseNet-121,Downy Mildew,Powdery_Mildew,False,0.0,0.42643287777900696,0.84200996,0.48855373,0.32323593
+PM_0279_Powdery_Mildew (35).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.12033432722091675,0.73783964,0.1898319,0.10486976
+PM_0279_Powdery_Mildew (35).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.12683996558189392,0.737231,0.22521901,0.1268996
+PM_0281_Powdery_Mildew (351).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.1408654749393463,0.8067832,0.2454523,0.13989492
+PM_0281_Powdery_Mildew (351).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.12980389595031738,0.8140234,0.22480522,0.12663694
+PM_0330_Powdery_Mildew (396).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.4526452422142029,0.81698006,0.56152046,0.3903569
+PM_0330_Powdery_Mildew (396).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,1.0,0.4150983989238739,0.8057616,0.58966243,0.41810018
+PM_0362_Powdery_Mildew (64).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.40184107422828674,0.8827831,0.54703206,0.37649286
+PM_0362_Powdery_Mildew (64).jpg,PM,False,DenseNet-121,Downy Mildew,Powdery_Mildew,False,0.0,0.3454993963241577,0.8462593,0.36655754,0.224408
+PM_0377_Powdery_Mildew (78).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,0.0,0.1548527479171753,0.7998682,0.2622271,0.15089835
+PM_0377_Powdery_Mildew (78).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.14396549761295319,0.8181946,0.2554052,0.146398
+PM_0386_Powdery_Mildew (86).jpg,PM,False,ResNet-50,Powdery_Mildew,Powdery_Mildew,True,1.0,0.31817227602005005,0.84961873,0.41273394,0.2600282
+PM_0386_Powdery_Mildew (86).jpg,PM,False,DenseNet-121,Powdery_Mildew,Powdery_Mildew,True,0.0,0.2727310061454773,0.88507444,0.27926934,0.16229695

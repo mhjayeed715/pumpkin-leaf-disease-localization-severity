@@ -1,0 +1,2 @@
+Model,Seed,Split,Best_val_acc,Test_acc,Weighted_P,Macro_F1,Train_min,Checkpoint,Split_file
+ResNet-50 (Clean Excl-35),42,80/10/10 (1572/196/197),0.8929,0.8325,0.8351,0.832,19.2,/content/drive/MyDrive/pumpkin_runs/clean_excl35/best_resnet50_clean_excl35.pth,/content/drive/MyDrive/pumpkin_runs/clean_excl35/split_801010_clean_excl35_seed42.json
