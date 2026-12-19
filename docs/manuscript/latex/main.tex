@@ -1,0 +1,373 @@
+\documentclass[a4paper,final,3p,times]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{url}
+\geometry{a4paper,margin=0.65in}
+\linespread{0.94}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\journal{Journal of Plant Physiology}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\renewcommand{\arraystretch}{0.98}
+\setlength{\parskip}{1pt}
+\biboptions{sort&compress}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Lesion-Centric Multi-Task Learning for Automated Localization, Segmentation, and Severity Assessment of Pumpkin Leaf Diseases}
+
+
+
+\begin{abstract}
+Open-field pumpkin cultivation suffers foliar bacterial, fungal, and viral pathogens that degrade photosynthesis and require leaf-level severity measurement rather than categorical labels to guide targeted spraying. Existing pumpkin disease pipelines rely on whole-image classification or coarse boxes without duplicate hygiene, pixel-level ground truth, or validated field error bounds. To close these gaps, a leakage-controlled localize-then-segment framework integrates perceptual-hash deduplication, a You Only Look Once (\texttt{YOLO11n\_200}) target-leaf detector, an orthogonal ResNet-50 healthy-leaf gate, and encoder-controlled segmentation architectures. Foliar severity combines leaf-clipped lesion area ratios with leaf-masked probability maps and Gradient-weighted Class Activation Mapping (\texttt{Grad-CAM}) saliency checks. Across 2,000 five-class images (1,970 perceptual clusters, eight conflict or twin frames quarantined), 200 clutter-audited frames (84.0\% multi-leaf overlap), 200 focal-leaf boxes, and 285 pixel masks, \texttt{YOLO11n\_200} eliminated whole-frame collapse with 0.9999 mean average precision at 0.50 Intersection over Union (IoU) and 0.9443 box IoU in 35.3 milliseconds per frame; matched $512\times512$ training resolved initialization confounding, where ResNet-34 \texttt{DualTaskUNet} cut cross-validation mean absolute error (MAE) from 8.28 to 6.02 percentage points (pp). On an untouched blind prospective cohort ($N=50$), \texttt{Combined-200} DeepLabV3+ lowered severity MAE to 15.45 pp (coefficient of determination $R^2=0.711$, Spearman rank correlation $\rho=0.888$, calibrated quadratic weighted Cohen's kappa $\kappa_w=0.811$), outperforming cluster-clean ResNet-50 \texttt{Grad-CAM} thresholding (33.02 pp) by 17.57 pp (adjusted $p=0.00001^*$). Tight focal-leaf isolation, duplicate hygiene, and calibrated segmentation outperform saliency proxies for severity quantification, though multisite validation remains necessary before autonomous field deployment.
+\end{abstract}
+
+\begin{keyword}
+Precision agriculture \sep automated plant pathology \sep semantic segmentation \sep disease severity estimation \sep target-leaf localization \sep pumpkin leaf disease
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Pumpkin (\textit{Cucurbita} spp.) is a nutritionally and economically valuable vegetable crop grown extensively across tropical and temperate agricultural ecosystems. Throughout open-field cultivation, foliar bacterial, fungal, and viral pathogens---including bacterial leaf spot, downy mildew, powdery mildew, and mosaic virus---damage the photosynthetic leaf lamina, accelerate premature defoliation, and diminish fruit marketability and yield. Timely agronomic intervention, such as targeted fungicide spraying and selective pruning, is essential to contain outbreaks while avoiding unnecessary chemical usage. Under natural field conditions, however, overlapping canopy leaves, weeds, shadows, and uneven solar illumination render manual visual scoring slow, subjective, and inconsistent.
+
+Recent advances in computer vision and deep learning have structured automated plant pathology into three progressive capability tiers~\cite{ref1,ref2,ref3}: image-level classification, object detection, and semantic segmentation. At the first tier, classification assigns a single categorical label describing which disease is present in a photograph. At the second tier, object detection draws rectangular bounding boxes to localize diseased spots or plant organs within complex backgrounds~\cite{ref2,ref3}. At the third tier, semantic segmentation delineates pixel-level boundaries of both the host leaf lamina and pathological lesions, allowing continuous foliar severity to be formulated directly from surface area ratios:
+\begin{equation}
+S = \frac{|M_{\mathrm{lesion}} \cap M_{\mathrm{leaf}}|}{|M_{\mathrm{leaf}}|} \times 100\%,
+\label{eq:intro_sev}
+\end{equation}
+where $M_{\mathrm{leaf}}$ and $M_{\mathrm{lesion}}$ denote binary masks of the target leaf and active lesions, respectively. Fig.~\ref{fig:intro_leaf} depicts representative powdery mildew symptoms on a field-grown pumpkin leaf amid overlapping canopy foliage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.30\textwidth]{image1.png}
+\caption{Representative powdery mildew symptoms on a field-grown pumpkin leaf illustrating superficial white mycelial colonies across the adaxial lamina under natural field lighting~\cite{ref4}.}
+\label{fig:intro_leaf}
+\end{figure}
+
+Despite progress across these capability tiers, a substantial general research gap separates categorical disease recognition from actionable field management. An image-level label cannot distinguish a mild early infection affecting a negligible leaf fraction from a severe epidemic compromising most of the lamina, nor can it identify which specific leaf requires localized intervention when multiple leaves overlap in a camera frame (Fig.~\ref{fig:intro_leaf}). Rectangular bounding boxes improve spatial awareness but enclose surrounding healthy tissue and background clutter, failing to measure true symptomatic leaf coverage.
+
+Existing deep learning studies on pumpkin leaf diseases reflect this gap directly. Prior pumpkin research has concentrated almost exclusively on whole-image classification architectures~\cite{ref5,ref6,ref7,ref8,ref9,ref10} or bounding-box detection of symptomatic regions~\cite{ref11}. Consequently, several concrete technical problems remain unresolved for pumpkin foliar assessment: (1) pixel-level ground truth for leaf boundaries, active lesions, and physical perforations has not been constructed or benchmarked for continuous severity error; (2) random train--test partitioning without perceptual duplicate auditing risks hidden data leakage and optimistic generalization estimates; (3) upstream leaf detectors trained without tight target bounds can collapse onto whole-frame priors in multi-leaf canopies; (4) comparisons between randomly initialized multi-task networks and pretrained single-task encoders remain confounded by weight initialization; and (5) post-hoc Class Activation Map (CAM) heatmaps are frequently presented qualitatively without evaluating spatial alignment against verified lesion masks.
+
+To close these research gaps, our \textbf{proposed approach} decouples foreground target-leaf isolation from calibrated pixel-level segmentation inside a leakage-controlled, two-phase cascade: perceptual-hash deduplication purifies the training splits, a tight-box \texttt{YOLO11n\_200} detector isolates the focal leaf blade, an orthogonal cluster-clean ResNet-50 confidence gate suppresses healthy false alarms, and aspect-safe $512\times512$ letterboxed five-fold segmentation ensembles quantify percentage severity with leaf-masked probability maps. Without overclaiming unvalidated field readiness, the main \textbf{research contributions} of this study are fourfold:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{Canopy Auditing, Corpus Hygiene, and Multi-Layer Annotation:} Systematic profiling of natural field clutter (84.0\% multi-leaf overlap), perceptual-hash deduplication of 2,000 images into 1,970 unique clusters (8 quarantined), and construction of 285 verified three-layer pixel masks (\texttt{leaf}, \texttt{lesion}, \texttt{hole}) plus 200 tight focal-leaf bounding boxes.
+    \item \textbf{Resolution of Whole-Frame Detector Collapse and Healthy Gating:} Diagnosis of upstream whole-frame detector scale bias (99.7\% prior) and deployment of a tight-box \texttt{YOLO11n\_200} cascade (0.9443 blind IoU) paired with an orthogonal cluster-clean ResNet-50 healthy-leaf confidence gate ($\tau_{\mathrm{gate}}=0.85$).
+    \item \textbf{Encoder-Controlled Segmentation and Supervision Scaling:} Controlled matched $512\times512$ benchmarking isolating ImageNet encoder pretraining from multi-task architecture design and quantifying multi-leaf supervision scaling ($100\to200$ masks).
+    \item \textbf{Blind Prospective Comparison and Integrated Visualization:} Single-pass locked evaluation on $N=50$ untouched field leaves using non-parametric Holm--Bonferroni hypothesis tests, five-band ordinal concordance ($\kappa_w$), and leaf-masked continuous lesion probability maps cross-checked against \texttt{Grad-CAM++}.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:relwork} reviews related work. Section~\ref{sec:method} presents the curated corpus, proposed approach, and two-phase methodology. Section~\ref{sec:setup} details the experimental setup, training configuration, and evaluation protocol. Section~\ref{sec:results} reports experimental results, baseline comparisons, key findings, and limitations, and Section~\ref{sec:conclusion} concludes the paper.
+
+\section{Related Work}
+\label{sec:relwork}
+
+\subsection{Pumpkin Classification and Cucurbit Detection}
+Image-level classification has dominated published pumpkin disease literature. Khandaker et al.~\cite{ref5} evaluated Convolutional Neural Network (CNN) models across five pumpkin classes on a 2,000-image benchmark, reporting 90.5\% accuracy with ResNet-50 alongside post-hoc Grad-CAM, Grad-CAM++, Score-CAM, and Layer-CAM visualizations. Khaldi and Kalmoun~\cite{ref6} benchmarked ResNet, DenseNet, and EfficientNet variants on the same five-class problem, identifying DenseNet-121 at 86.0\% accuracy as a balanced accuracy--complexity choice. Gakhar et al.~\cite{ref7} fine-tuned DenseNet-121 under a 70/20/10 split to reach 94.0\% accuracy, whereas Bhuria et al.~\cite{ref8} fused DenseNet-121 and EfficientNet-B3 with Convolutional Block Attention Module (CBAM) attention and stochastic-depth regularization (\texttt{DualFusion-CBAM-stochastic}), achieving 96.0\% accuracy. Lightweight MobileNetV3-Large paired with bilateral filtering and adaptive thresholding achieved 88.0\% accuracy on an 80/10/10 split~\cite{ref9}, and Kumar et al.~\cite{ref10} evaluated a multi-class ResNet-50 field pipeline against MobileNet, EfficientNet, and DenseNet backbones, where ResNet-50 recorded 74.68\% accuracy. Because these works employ disparate splits, preprocessing, and hyperparameters, reported accuracies cannot be directly ranked, and none reports lesion masks or severity ratios.
+
+Detection studies in pumpkins and related cucurbits improve localization but still lack surface-area quantification. For pumpkin foliage, Li et al.~\cite{ref11} proposed \texttt{YOLO11n-CCS} incorporating C2f-RepNCSPFPN, CBAM attention, and SimSPPF (3.6M parameters, 14.0 GFLOPs). In cucumber pathology, Chen et al.~\cite{ref12} enhanced Faster R-CNN with ResNet-50 and a Feature Pyramid Network (FPN, 83\% base mean Average Precision, mAP), Liu et al.~\cite{ref13} developed \texttt{YOLO-Cucumber} integrating YOLOv11n with deformable convolutions, a P2 small-target layer, and channel pruning (93.8\% \texttt{mAP@50} at 218 FPS), and Xie et al.~\cite{ref14} introduced \texttt{SEDCN-YOLOv8} with deformable convolutions, SEAM attention, and Focaler-SIoU loss (75.1\% \texttt{mAP@50} and 53.1\% \texttt{mAP@50:95}). Similar to advanced field detectors such as \texttt{AF-RT-DETR}~\cite{ref2} and \texttt{TCLeaf-Net}~\cite{ref3}, rectangular boxes localize diseased patches effectively but still cannot separate overlapping foliage or measure lesion-to-leaf area ratios in pumpkin canopies.
+
+\subsection{Two-Stage Leaf Segmentation and Severity Quantification}
+Across other agricultural crops, quantitative severity estimation commonly adopts a two-stage isolate-then-segment paradigm. Zhao et al.~\cite{ref15} pruned a LinkNet-ResNet18 architecture (\texttt{PDSNet\textsubscript{$\times$0.5}}, 2.90M parameters), obtaining 85.85\% Intersection over Union (IoU), 91.96\% F1, and $R^2=0.908$ for severity estimation at 34.18 CPU images/s across three crop diseases. For plum red spot, Yao et al.~\cite{ref16} combined YOLOv8 leaf isolation with an enhanced U-Net incorporating dynamic convolution and multi-scale channel attention, achieving 90.93\% mean IoU (mIoU). Transformer and foundation backbones have similarly advanced severity segmentation: \texttt{EFS-Former}~\cite{ref17} reached 88.60\% mIoU via CNN--Transformer parallel fusion, \texttt{DINOV2-FCS}~\cite{ref18} attained 99.67\% classification accuracy, 90.29\% mIoU, and 95.68\% severity grading accuracy, and \texttt{Tomato TransDeepLab}~\cite{ref19} achieved 89.09\% IoU. Mobile and field-oriented frameworks—including \texttt{StripeRust-Pocket} ($r>0.964$ expert correlation)~\cite{ref20}, foundation-assisted coffee leaf rust segmentation using DeepLabV3+ and SAM2/SAM3~\cite{ref21}, and weighted U-Net severity estimation on mulberry leaves by Sobhan et al.~\cite{ref22}—further validate pixel-level area quantification under uneven foreground--background contrast. Beyond strict two-stage cascades, Dinesh and Lakshmanan~\cite{ref23} demonstrated multiclass semantic segmentation with discrete severity-level grading in citrus foliage, Iqbal~\cite{ref24} proposed \texttt{PlantHealthNet} coupling transformer-enhanced hybrid detection and segmentation, and Li et al.~\cite{ref25} introduced \texttt{EMSAM} to adapt Segment Anything multi-scale features for leaf lesions. While these architectures excel at boundary recovery on isolated or non-cucurbit leaves, none evaluates target-leaf box collapse under field canopy clutter, initialization confounds across multi-task heads, or pumpkin severity error bounds.
+
+\subsection{Representation Transfer, Data Hygiene, and Saliency Audits}
+Transferability between laboratory and field plant imagery depends heavily on representation choices and label hygiene. Nguyen et al.~\cite{ref26} showed that a frozen DINOv2 linear probe trained solely on laboratory images reached 51.1\% accuracy on PlantDoc field imagery without field labels, outperforming conventional CNNs under domain shift, whereas Morellos et al.~\cite{ref27} demonstrated that full in-domain fine-tuning outperformed frozen feature extraction across AlexNet, VGG-19, and Inception-v3 on field grapevine foliage (83.3\% accuracy). Data-centric studies further established that bounding-box annotation strategies and consistency dictate detector performance~\cite{ref28}, motivating model-assisted pixel annotation pipelines~\cite{ref29}. Crucially, although CAM heatmaps are widely used for visual interpretation~\cite{ref5}, saliency activation over healthy leaf structures leaves unvalidated heatmaps unreliable as severity ground truth.
+
+\section{Materials and Methods}
+\label{sec:method}
+
+\subsection{Dataset Curation, Clutter Audit, and Corpus Hygiene}
+\label{sec:dataset}
+Experimental materials were assembled from a 2,000-image RGB pumpkin leaf benchmark archive distributed equally across five classes (400 images per class): Bacterial Leaf Spot (BLS), Downy Mildew (DM), Healthy Leaf (HL), Mosaic Disease (MD), and Powdery Mildew (PM). Most photographs measured $800\times600$ pixels, accompanied by 208 portrait-oriented frames ($600\times800$ pixels). Representative field examples from all five classes are shown in Fig.~\ref{fig:dataset_5class}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_dataset_5class.pdf}
+\caption{Representative field photographs across the five pumpkin foliar classes evaluated in this study: (a) BLS, (b) DM, (c) HL, (d) MD, and (e) PM.}
+\label{fig:dataset_5class}
+\end{figure}
+
+Three structured auditing, deduplication, and pixel-annotation protocols were executed prior to model evaluation:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{200-Image Canopy Clutter Audit:} Forty images per class ($N=200$, seed 42) were manually scored under a standardized eight-criterion rubric (Table~\ref{tab:audit_table}). Multi-leaf overlap appeared in 84.0\% of frames (168/200; 95\% CI: 78.2\%--88.7\%), substantially exceeding the pre-specified 25\% threshold triggering upstream target-leaf isolation, while physical holes occurred in 27.0\% (54/200) and diffuse yellowing in 56.5\% (113/200).
+    \item \textbf{Perceptual-Hash Deduplication:} Perceptual hashing and cross-class integrity screening across all 2,000 files identified 1,970 unique visual clusters (1,940 singletons and 30 duplicate or rotated twin pairs). Eight problematic frames were quarantined (three cross-class label-conflict pairs plus two silent held-out twins), yielding a cluster-clean 1,882-image classification split (\texttt{split\_clean\_cluster\_dedup.json}: 1,507 training / 188 validation / 187 test) with zero duplicate or cluster leakage into any segmentation cohort.
+    \item \textbf{285-Mask and 200-Tight-Box Corpus:} A unified three-layer polygon schema delineated \texttt{leaf} (complete foreground blade silhouette), \texttt{lesion} (active symptoms clipped inside the leaf, with BLS spots guided by Purdue Extension criteria~\cite{ref30}), and \texttt{hole} (physical perforations or tears). Phase~I constructed 100 pilot training masks ($512\times384$, threshold-seeded and refined in LabelMe; inter-annotator Dice 0.912 leaf, 0.814 lesion) and $N=35$ pure-manual feasibility test masks (\texttt{test\_35}, 7/class, with a subset re-traced purely manually during quality assurance to enforce a single total-symptomatic-area rule). Phase~II expanded supervision to 200 tight focal-leaf bounding boxes (reducing mean annotated box area ratio from 0.997 to 0.6621: 0.6466 on upgraded pilot frames and 0.6776 on 100 new multi-leaf frames), $+100$ multi-leaf training masks (SAM2 leaf proposals and cropped teacher lesions verified under 100\% human QC at 0.8425 overall Teacher-vs-QC IoU), and an untouched blind prospective test cohort (\texttt{prospective\_test\_50}, $N=50$, 10/class from unique clean clusters, purely manual polygons with 14/50 containing physical holes).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Field Canopy Clutter Audit Summary ($N = 200$, Seed 42)}
+\label{tab:audit_table}
+\footnotesize
+\resizebox{0.75\textwidth}{!}{%
+\begin{tabular}{lcl}
+\toprule
+\textbf{Canopy Criterion} & \textbf{Prevalence} & \textbf{Modeling Implication} \\
+\midrule
+Multi-Leaf Overlap & \textbf{84.0\%} (168/200) & Motivates tight leaf isolation \\
+Clear Focal Blade  & \textbf{99.0\%} (198/200) & Target blade reliably identifiable \\
+Diffuse Yellowing  & 56.5\% (113/200) & Defeats classical HSV thresholding \\
+Background Weeds   & 27.0\% (54/200)  & Requires background suppression \\
+Physical Holes     & \textbf{27.0\%} (54/200)  & Motivates hole control check (Eq.~\ref{eq:severity_net}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Proposed Approach, Two-Phase Methodology, and System Architecture}
+\label{sec:architecture}
+The end-to-end two-phase methodological workflow is depicted in Fig.~\ref{fig:methodology_flow}, and the integrated localization, gating, segmentation, and clinical severity architecture is schematized in Fig.~\ref{fig:arch_schematic}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{METHODOLOGY.jpeg}
+\caption{Two-phase methodological workflow spanning Step~A (200-image canopy clutter audit, 2,000-image perceptual-hash deduplication, Phase~I $N=135$ masks, and Phase~II 200-box / 150-mask expansion), Step~B (multi-leaf \texttt{YOLO11n\_200} detector resolution, Phase~I $512\times384$ CV, matched $512\times512$ encoder-confound resolution, and leak-free classification/XAI audits), and Step~C ($N=35$ feasibility reanalysis, single-pass blind $N=50$ evaluation, statistical inference, and integrated clinical display).}
+\label{fig:methodology_flow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{ARCHITECTURE.png}
+\caption{End-to-end target-leaf localization, segmentation, and clinical severity architecture connecting Pipelines~A--D, \texttt{YOLO11n\_200} multi-leaf detection (blind IoU $=0.944$), cluster-clean ResNet-50 healthy gating ($\tau=0.85$), $512\times384$ and $512\times512$ letterboxed inputs, shared-encoder \texttt{DualTaskUNet} versus pretrained comparators, composite BCE/Focal--Dice supervision, severity Eqs.~\ref{eq:severity_def}--\ref{eq:severity_net}, and integrated lesion probability plus Grad-CAM++ visualization.}
+\label{fig:arch_schematic}
+\end{figure}
+
+Primary continuous foliar severity is formulated as the ratio of clipped lesion area to complete focal-leaf silhouette area:
+\begin{equation}
+\mathrm{Severity}_{\mathrm{std}}\,(\%) = \frac{|\hat{M}_{\mathrm{lesion}} \cap \hat{M}_{\mathrm{leaf}}|}{|\hat{M}_{\mathrm{leaf}}|} \times 100\%,
+\label{eq:severity_def}
+\end{equation}
+paired with an exploratory net perforation sensitivity control excluding non-lamina holes ($\hat{M}_{\mathrm{hole}}$):
+\begin{equation}
+\mathrm{Severity}_{\mathrm{net}}\,(\%) = \frac{|\hat{M}_{\mathrm{lesion}} \cap \hat{M}_{\mathrm{leaf}}|}{|\hat{M}_{\mathrm{leaf}}| - |\hat{M}_{\mathrm{hole}}|} \times 100\%.
+\label{eq:severity_net}
+\end{equation}
+
+Four evaluation pipelines and an orthogonal classifier gate were constructed to isolate localization, encoder initialization, and saliency effects:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{Pipeline~A (Direct Full-Frame):} Uncropped photographs routed directly to segmentation ($512\times384$ in Phase~I; aspect-preserving $512\times512$ letterboxed inputs in Phase~II).
+    \item \textbf{Pipeline~B (Detector Cascade):} Five-fold \texttt{YOLO11n} ($640\times640$, confidence fallback $\tau_{\mathrm{det}}=0.25$) isolates the focal leaf region of interest (ROI) prior to aspect-safe tight-crop segmentation (Phase-II \texttt{YOLO11n\_200} vs.\ collapsed Phase-I \texttt{YOLO11n\_100}).
+    \item \textbf{Pipeline~C (Oracle Crop):} Ground-truth focal-leaf boxes isolate upper-bound detector behavior.
+    \item \textbf{Pipeline~D (Grad-CAM Baseline):} Intra-leaf normalized ResNet-50 Grad-CAM or Grad-CAM++ heatmaps ($\mathcal{H}_{\mathrm{norm}} \odot \hat{M}_{\mathrm{leaf}}$) binarized via Otsu thresholding.
+    \item \textbf{Orthogonal Healthy Gate ($\pm\mathrm{Gate}$):} Predicted lesion masks are zeroed whenever an upstream leak-free ResNet-50 classifier predicts $P(\mathrm{HL}) \ge \tau_{\mathrm{gate}}=0.85$ (retrained excluding \texttt{test\_35} via \texttt{split\_801010\_clean\_excl35\_seed42.json}, $N=1,965$, for Phase~I; retrained cluster-clean via \texttt{split\_clean\_cluster\_dedup.json}, $N=1,882$, for Phase~II).
+\end{itemize}
+
+Five segmentation architectures were benchmarked: (1) \textbf{DualTaskUNet (Scratch, 31.04M measured)}, a symmetric U-Net ($64\to1024\to64$) with random Kaiming initialization branching into parallel $1\times1$ leaf and lesion heads; (2) \textbf{DualTaskUNet\_ResNet34 (24.44M)}, introduced in Phase~II with an ImageNet-pretrained ResNet-34 encoder to resolve the initialization confound; (3) \textbf{Two-Stage ResNet-34 U-Net (48.87M)}, decoupling leaf and lesion networks; (4) \textbf{LinkNet-ResNet18 (11.66M/head)}; and (5) \textbf{DeepLabV3+ MobileNetV2 (4.38M/head, Atrous Spatial Pyramid Pooling, ASPP)}. Multi-task supervision minimized:
+\begin{equation}
+\mathcal{L}_{\mathrm{total}} = 1.0\,\mathcal{L}_{\mathrm{leaf}}(\mathrm{BCE}+\mathrm{Dice}) + 2.5\,\mathcal{L}_{\mathrm{lesion}}(\mathrm{Focal}+\mathrm{Dice}),
+\label{eq:loss}
+\end{equation}
+using Binary Cross-Entropy (BCE) plus Dice for the leaf silhouette and Focal loss ($\alpha=0.8$, $\gamma=2.0$) plus Dice to counter lesion pixel sparsity.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Hardware, Training Configuration, and Preprocessing}
+\label{sec:train_setup}
+All detection, classification, and segmentation models were trained and timed on an NVIDIA Tesla T4 GPU using PyTorch/CUDA with fixed deterministic seeding (seed 42). Segmentation networks were trained across five stratified folds for 20 epochs using AdamW ($\mathrm{lr}=3\times10^{-4}$, weight decay $1\times10^{-4}$, batch size 8), with inference latency measured at batch size 1. Stage-1 \texttt{YOLO11n} detectors were trained at $640\times640$ across five folds ($\tau_{\mathrm{det}}=0.25$), and Stage-0 ResNet-50 gates were trained on the leakage-purged splits (\texttt{Excl-35}, $N=1,965$; \texttt{Cluster-Dedup}, $N=1,882$). For Phase-II preprocessing and augmentation, detected or oracle boxes were padded by 4\% and aspect-preserving letterboxed to $512\times512$ (preserving $800\times600$ and $600\times800$ proportions and $1$--$8$~px BLS specks), ImageNet RGB normalized ($\mu=[0.485,0.456,0.406]$, $\sigma=[0.229,0.224,0.225]$), augmented with random horizontal and vertical flips ($p=0.5$ each) for orientation invariance without altering area ratios, evaluated with horizontal-flip test-time augmentation (TTA) and aspect-safe unletterboxing, and calibrated out-of-fold (OOF) per stratum ($\tau_{S_1}$ for discrete BLS/HL and $\tau_{S_2}$ for diffuse DM/MD/PM).
+
+\subsection{Evaluation Protocol and Statistical Testing}
+\label{sec:metrics}
+Metrics were structured across six evaluation tiers (Table~\ref{tab:eval_matrix}) to prevent domain-specific evaluation traps such as Pixel Accuracy inflation on sparse specks and MAPE divergence on healthy leaves ($S=0\%$), with ordinal spray concordance ($\kappa_w$) defined over five clinical severity bands ($<0.5\%$, $[0.5\text{--}5\%]$, $(5\text{--}20\%]$, $(20\text{--}50\%]$, and $>50\%$). Five-fold ensemble predictions were averaged per physical leaf before computing absolute error and statistical contrasts. Four pre-specified primary hypotheses ($H_1$: B vs.\ A; $H_2$: B vs.\ C; $H_3$: B vs.\ D; $H_4$: B vs.\ B+Gate) were evaluated via two-sided paired Wilcoxon signed-rank tests with monotonic step-down Holm-Bonferroni correction ($\alpha=0.05$, $k=4$) and 10,000-sample bootstrap 95\% confidence intervals. Because \texttt{test\_35} was inspected before Phase-I classifier retraining, updated $N=35$ runs represent a retrospective zero-overlap reanalysis, whereas \texttt{prospective\_test\_50} serves as a locked single-pass blind evaluation.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-Tier Quantitative Evaluation Protocol}
+\label{tab:eval_matrix}
+\footnotesize
+\resizebox{0.82\textwidth}{!}{
+\begin{tabular}{lll}
+\toprule
+\textbf{Tier} & \textbf{Primary Metrics} & \textbf{Pitfall Avoided} \\
+\midrule
+Classification & Macro F1, Top-1 Acc, Gate Recall & Duplicate-cluster inflation \\
+Localization   & COCO \texttt{mAP@50:95}, Box IoU, Area Ratio & Whole-frame box collapse \\
+Segmentation   & S\o rensen--Dice, Jaccard IoU & Blank-mask Pixel Accuracy ($>95\%$) \\
+Severity       & MAE (pp), $R^2$, $\rho$, Bland-Altman LoA & MAPE zero-division on HL \\
+Ordinal Grade  & \begin{tabular}[t]{@{}l@{}}Quadratic Weighted $\kappa_w$ (5 bands:\\$<0.5\%, [0.5\text{--}5\%], (5\text{--}20\%], (20\text{--}50\%], >50\%$)\end{tabular} & Asymmetric spray-band misses \\
+XAI \& Stats   & Hit Rate, EIL, CAM-IoU, Wilcoxon+Holm & Unaudited CAM blobs; skewed errors \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Experimental Results, Comparison, and Discussion}
+\label{sec:results}
+
+\subsection{Classification Replication and Leakage-Free Gating}
+\label{sec:cls_results}
+Unified 80/10/10 replication ($N=200$ test) of six published pumpkin classifiers and a frozen DINOv2 ViT-S/14 linear probe yielded accuracies from 77.5\% (DINOv2) to 88.0\% (ResNet-50~\cite{ref5}), alongside 85.5\% (Kumar ResNet-50~\cite{ref10}), 85.0\% (DualFusion-CBAM~\cite{ref8}), 84.5\% (MobileNetV3-Large~\cite{ref9}), and 80.5\%--83.5\% (DenseNet-121~\cite{ref6,ref7}), confirming sensitivity to split differences relative to published figures. As illustrated in Fig.~\ref{fig:confusion_matrices}, misclassifications concentrated consistently between BLS, HL, and PM.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\textwidth]{fig_confusion_matrices.pdf}
+\caption{Replicated test confusion matrices under the unified 80/10/10 benchmark split ($N=200$, 40 images per class) for six comparative classifiers: (a) ResNet-50 (Kumar architecture, 85.5\% replicated); (b) DualFusion-CBAM (85.0\%); (c) MobileNetV3-Large (84.5\%); (d) DenseNet-121 (Khaldi setup, 83.5\%); (e) DenseNet-121 (Gakhar setup, 80.5\%); and (f) Frozen DINOv2 ViT-S/14 linear probe (77.5\%).}
+\label{fig:confusion_matrices}
+\end{figure}
+
+Excluding all \texttt{test\_35} identifiers yielded 83.25\% clean test accuracy ($N=197$) and 88.57\% (31/35) on \texttt{test\_35}, suppressing 6/7 HL frames with 0/28 false diseased triggers. On the perceptual-cluster-clean Phase-II split ($N=1,882$), cluster-deduplicated ResNet-50 achieved 88.83\% validation accuracy ($N=188$), 86.10\% clean test accuracy ($N=187$, macro $\mathrm{F1}=0.8578$), 88.57\% on \texttt{test\_35}, and 88.00\% (44/50) on untouched \texttt{prospective\_test\_50}, cleanly suppressing 9/10 Healthy leaves with 0/40 false triggers on diseased foliage.
+
+\subsection{Resolution of Whole-Frame Detector Collapse (\texttt{YOLO11n\_200})}
+In Phase~I ($N=100$ pilot, $640\times640$), \texttt{YOLO11n} ($0.9875\pm0.0114$ CV \texttt{mAP@50:95}) outperformed \texttt{RT-DETR-L} ($0.9682\pm0.0347$) with $12\times$ fewer parameters, yet collapsed to a 99.7\% whole-frame box prior on multi-leaf imagery (failing $H_1$). Retraining five folds on 200 tight focal-leaf boxes (\texttt{YOLO11n\_200}, mean training box area 0.6621) eliminated collapse cleanly (Fig.~\ref{fig:detection_benchmark}): \texttt{YOLO11n\_200} achieved $\mathrm{mAP@50}=0.9999\pm0.0003$ and $\mathrm{mAP@50:95}=0.9563\pm0.0111$, transferring with zero misses to \texttt{test\_35} (predicted area 0.6297 vs.\ 0.6326 GT; $\mathrm{IoU}=0.9529\pm0.0601$) and blind \texttt{prospective\_test\_50} (predicted area 0.6872 vs.\ 0.6951 GT; $\mathrm{IoU}=0.9443\pm0.0595$ in 35.3~ms/image, with $220/250$ fold boxes $\ge0.90$ IoU).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_detection_benchmark.pdf}
+\caption{Target-leaf detection across Pilot-100 and Multi-Leaf \texttt{YOLO11n\_200}: (a) 5-fold CV \texttt{mAP@50:95} stability; (b) box area calibration resolving the 99.7\% whole-frame prior (\texttt{test\_35} IoU $=0.953$; blind $N=50$ IoU $=0.944$).}
+\label{fig:detection_benchmark}
+\end{figure}
+
+\subsection{Encoder-Confound Resolution and Multi-Leaf CV Scaling}
+Table~\ref{tab:seg_cv_combined} contrasts Phase-I $512\times384$ CV ($N=100$) against Phase-II matched $512\times512$ tight-crop CV ($N=100$ and $N=200$). On Phase-I full frames, random-initialized \texttt{DualTaskUNet} obtained $0.6618\pm0.0320$ Lesion Dice ($0.03$--$0.06$ above comparators) yet recorded the highest severity MAE ($8.30\%$ vs.\ DeepLabV3+ $5.89\%$), whereas deterministic HSV+Otsu thresholding collapsed to 0.0696 Lesion Dice (22.67\% MAE). Under matched $512\times512$ tight crops on \texttt{Pilot-100}, equipping \texttt{DualTaskUNet} with an ImageNet ResNet-34 encoder (24.44M) lowered severity MAE from 8.28 (Scratch) to 6.02~pp (diseased $\mathrm{MAE}=6.38$~pp), matching LinkNet-ResNet18 (6.14~pp) and confirming that pretraining initialization accounted for Phase~I's severity disadvantage. Scaling training masks to heterogeneous multi-leaf imagery (\texttt{Combined-200}) yielded in-distribution CV MAE of 9.63--10.12~pp across pretrained models (13.58~pp Scratch) while markedly enhancing blind field generalization.
+
+\begin{table}[htbp]
+\centering
+\caption{5-Fold Cross-Validation Across Resolution Regimes and Matched Initialization (\texttt{Pilot-100} vs.\ \texttt{Combined-200})}
+\label{tab:seg_cv_combined}
+\footnotesize
+\resizebox{0.82\textwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Cohort (Res.)} & \textbf{Model (Init, Params)} & \textbf{Leaf Dice} & \textbf{Les.\ Dice [Dis]} & \textbf{Sev MAE [All]} & \textbf{OOF $\tau_{(S_1, S_2)}$} \\
+\midrule
+P100 ($512\times384$) & DualTask (Scratch, 31.04M) & 0.8975 & \textbf{0.6618} & 8.30 & --- \\
+P100 ($512\times384$) & Two-Stage (R34, 48.87M)    & 0.8912 & 0.6296 & 6.45 & --- \\
+P100 ($512\times384$) & LinkNet (R18, 11.66M/hd)   & 0.8886 & 0.6117 & 6.31 & --- \\
+P100 ($512\times384$) & DeepLabV3+ (MV2, 4.38M/hd) & \textbf{0.9020} & 0.6016 & \textbf{5.89} & --- \\
+\midrule
+P100 ($512\times512$) & DualTask (Scratch, 31.04M) & 0.9292 & \textbf{0.6734} & 8.28 & (0.60, 0.55) \\
+P100 ($512\times512$) & DeepLabV3+ (MV2, 4.38M/hd) & 0.9303 & 0.6081 & 7.66 & (0.65, 0.55) \\
+P100 ($512\times512$) & LinkNet (R18, 11.66M/hd)   & \textbf{0.9309} & 0.6324 & 6.14 & (0.55, 0.50) \\
+P100 ($512\times512$) & DualTask (ResNet34, 24.44M)& 0.9271 & 0.6518 & \textbf{6.02} & (0.55, 0.55) \\
+\midrule
+C200 ($512\times512$) & DualTask (Scratch, 31.04M) & 0.8963 & \textbf{0.6369} & 13.58 & (0.70, 0.50) \\
+C200 ($512\times512$) & DualTask (ResNet34, 24.44M)& 0.8915 & 0.6361 & 10.12 & (0.60, 0.50) \\
+C200 ($512\times512$) & DeepLabV3+ (MV2, 4.38M/hd) & \textbf{0.8985} & 0.6197 & 10.10 & (0.70, 0.45) \\
+C200 ($512\times512$) & LinkNet (R18, 11.66M/hd)   & 0.8968 & 0.6188 & \textbf{9.63} & (0.60, 0.45) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Held-Out Feasibility ($N=35$) and Blind Prospective ($N=50$) Evaluation}
+On Phase-I \texttt{test\_35} ($N=35$, fold-averaged predictions in Table~\ref{tab:heldout_results}), Pilot \texttt{DualTaskUNet} Pipeline~B reached 21.62~pp raw MAE ($R^2=0.427$; 20.79~pp gated, $R^2=0.431$) and raw DeepLabV3+ reached 20.07~pp ($R^2=0.489$), outperforming clean Pipeline~D Grad-CAM thresholding (31.45~pp, $R^2=-0.035$; 28.07~pp gated) by 9.83~pp ($p_{\mathrm{holm}}=0.0016^*$), whereas Pilot cropping ($H_1$: $-0.04$~pp; $H_2$: $-0.82$~pp; $p_{\mathrm{holm}}=0.8826$) and gating ($H_4$: $+0.82$~pp, $p_{\mathrm{holm}}=0.0831$) remained non-significant under the 99.7\% box prior. A separate post-hoc in-sample threshold sweep ($\tau=0.75$, component $\ge30$~px) on \texttt{test\_35} shifted exploratory DeepLabV3+ MAE to 16.22~pp (4.68~pp on discrete BLS+HL vs.\ 30.21~pp on diffuse DM+MD), illustrating focal-loss threshold sensitivity without constituting a prospective benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{Held-Out Feasibility (\texttt{test\_35}, Phase~I) and Untouched Blind Prospective (\texttt{prospective\_test\_50}, Phase~II) Results}
+\label{tab:heldout_results}
+\footnotesize
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Cohort} & \textbf{Model \& Pipeline} & \textbf{MAE Raw / Cal} & \textbf{Eq.~\ref{eq:severity_net}} & \textbf{Bias (Raw)} & \textbf{$R^2$ (Raw / Cal)} & \textbf{Les.\ Dice} & \textbf{$\kappa_w$ (Raw / Cal)} & \textbf{ms/img} & \textbf{Holm Contrast} \\
+\midrule
+\texttt{test\_35} & Pilot DualTask A\_full / B\_yolo100 & 21.66 / 21.62 & --- & +3.41 (B) & 0.427 / 0.431 (Gate) & --- & --- & --- & $H_1,H_2$: 0.8826 \\
+\texttt{test\_35} & Pilot DeepLabV3+ ($\tau=0.50$ Raw)   & 20.07 & --- & +0.23 & 0.489 & --- & --- & --- & Excl-35 ResNet-50: 88.57\% \\
+\texttt{test\_35} & Pilot Pipeline D (CAM Raw / Gated)  & 31.45 / 28.07 & --- & +11.00 & $-0.035$ / 0.057 & --- & --- & --- & $H_3$ B vs.\ D: $0.0016^*$ ($-9.83$) \\
+\texttt{test\_35} & C200 DeepLabV3+ B\_yolo200          & 20.73 / 16.37 & 16.37 & +12.38 & 0.402 / 0.603 & 0.4604 & 0.762 / \textbf{0.887} & 46.6 & Cal vs.\ Raw: $0.0205^*$ \\
+\midrule
+\texttt{prosp\_50} & P100 DualTask R34 (A\_full / B\_yolo200) & 24.97 / 20.72 (Raw) & 21.87 & $-14.37$ (B) & 0.357 / 0.550 & \textbf{0.5744} & 0.757 / 0.799 & 44.2 & $H_1$: $\mathbf{0.00065^*}$ ($-4.25$) \\
+\texttt{prosp\_50} & C200 DualTask Scratch (B\_yolo200)       & 18.94 / 19.78 & 19.87 & $-4.96$ & 0.583 / 0.533 & 0.4911 & 0.704 / 0.768 & 176.8 & $H_3$: $0.00026^*$ ($-14.08$) \\
+\texttt{prosp\_50} & C200 DualTask R34 (B\_yolo200)           & 17.64 / 17.99 & 18.07 & $-6.44$ & 0.637 / 0.645 & 0.5479 & 0.801 / 0.808 & \textbf{43.4} & $H_3$: $0.00009^*$ ($-15.38$) \\
+\texttt{prosp\_50} & C200 LinkNet R18 (B\_yolo200)            & 16.51 / 16.51 & 16.57 & $-8.44$ & 0.679 / 0.682 & 0.5584 & \textbf{0.837} / 0.813 & 49.2 & $H_3$: $0.00002^*$ (Acc 66\%) \\
+\texttt{prosp\_50} & \textbf{C200 DeepLabV3+ (A\_full)}      & 16.35 / 16.93 & 16.99 & $-8.64$ & 0.683 / 0.662 & 0.4853 & 0.798 / 0.792 & 47.1 & $H_1$: 0.5262 \\
+\texttt{prosp\_50} & \textbf{C200 DeepLabV3+ (B\_yolo200)}   & \textbf{15.45 / 15.89} & \textbf{15.94} & $-7.55$ & \textbf{0.711 / 0.694} & 0.4905 & 0.801 / 0.811 & 47.1 & $\mathbf{H_3}$: $\mathbf{0.00001^*}$ ($-17.57$) \\
+\texttt{prosp\_50} & C200 DeepLabV3+ (C\_oracle)             & 15.75 / 16.15 & 16.20 & $-7.95$ & 0.692 / 0.675 & 0.4886 & 0.791 / 0.799 & 46.9 & $H_2$: 0.5262 \\
+\texttt{prosp\_50} & ResNet-50 Dedup Pip D (GC / GC++)       & 33.02 / 38.65 & --- & $-4.99$ & 0.100 / $-0.148$ & 0.370 / 0.378\textsuperscript{$\dagger$} & --- & 45.1 & Gate 29.60 / Hit 50\%--60\% \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{2pt}\noindent\parbox{\textwidth}{\footnotesize Raw = ensemble default $\tau=0.50$; Cal = OOF-calibrated threshold + Healthy gate ($\kappa_w$ evaluated on five severity bands); Phase-I \texttt{test\_35} 21.62 (Raw B) and 20.79 (Gate B) reflect fold-averaged predictions. \textsuperscript{$\dagger$}Non-HL mean CAM IoU for Pipeline~D.}
+\end{table}
+
+Locked single-pass evaluation on untouched \texttt{prospective\_test\_50} ($N=50$, Table~\ref{tab:heldout_results}, Figs.~\ref{fig:prosp_ablation}--\ref{fig:prosp_ba}) established four principal Phase-II gains:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{True Target-Leaf Isolation ($H_1$):} With \texttt{YOLO11n\_200}, \texttt{P100\_DualTask\_ResNet34} reduced error from 24.97~pp (Full-Frame A) to 20.72~pp (Pipeline~B, $-4.25$~pp, $p_{\mathrm{holm}}=0.00065^*$). Across \texttt{Combined-200} models, detector cropping consistently reduced MAE by 0.90--1.93~pp while matching Oracle Pipeline~C within 0.05--0.30~pp ($H_2$: $p_{\mathrm{holm}}\ge0.526$).
+    \item \textbf{Mask Scaling ($100\to200$) and Lightweight Accuracy:} \texttt{C200\_DeepLabV3+} (\texttt{B\_yolo200}) achieved $15.45\pm15.01$~pp raw MAE (median 11.78~pp, bias $-7.55$~pp, $R^2=0.711$, Pearson $r=0.864$, Spearman $\rho=0.888$, $\kappa_w=0.801$ raw / $0.811$ Cal+Gate, Eq.~\ref{eq:severity_net} net MAE $=15.94$~pp, 47.1~ms/fold), followed by \texttt{C200\_LinkNet\_R18} at 16.51~pp ($R^2=0.679$, highest Lesion Dice 0.5584, raw $\kappa_w=0.837$, 66.0\% calibrated band accuracy). Re-evaluating \texttt{C200\_DeepLabV3+} back on \texttt{test\_35} lowered Cal+Gate MAE to 16.37~pp ($R^2=0.603$, $\kappa_w=0.887$). Adding ResNet-34 to \texttt{DualTaskUNet} improved blind MAE ($17.64$ vs.\ $18.94$~pp) with $4.1\times$ lower latency (43.4 vs.\ 176.8~ms/fold).
+    \item \textbf{Rejection of Grad-CAM Thresholding ($H_3$):} Cluster-deduplicated ResNet-50 Pipeline~D failed at 33.02~pp raw ($R^2=0.100$) and 29.60~pp gated (Grad-CAM++ 38.65~pp raw). Supervised DeepLabV3+ outperformed Pipeline~D by 17.57~pp ($p_{\mathrm{holm}}=0.00001^*$, 95\% CI $[-24.13,-10.86]$).
+    \item \textbf{Healthy Gating vs.\ Tail Dispersion ($H_4$):} Healthy gating zeroed 9/10 uninfected leaves (reducing HL MAE from 3.75 to 0.46~pp) with 0/40 false suppressions ($H_4$ $p_{\mathrm{holm}}=0.0352^*$ on DeepLabV3+; $0.0231^*$ on Scratch). Nevertheless, wide Bland-Altman 95\% LoA ($[-47.28,+32.17]$~pp) and OOF calibration offset (bias $-10.88$~pp) left BLS (20.68~pp), MD (21.30~pp), and PM (17.39~pp) errors above autonomous dosing tolerances.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_prospective50_ablation.pdf}
+\caption{Blind prospective evaluation ($N=50$): (a) Pipelines~A--D MAE versus clean Grad-CAM (33.02~pp); (b) encoder confound resolution (6.02 vs.\ 8.28~pp CV) and $100\to200$ scaling down to 15.45~pp.}
+\label{fig:prosp_ablation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_prospective50_bland_altman.pdf}
+\caption{Blind severity agreement for \texttt{C200 DeepLabV3+} (\texttt{B\_yolo200}, $N=50$): (a) GT versus raw prediction ($R^2=0.711$, $\rho=0.888$, $\kappa_w=0.801$ raw / $0.811$ Cal+Gate); (b) Bland-Altman 95\% LoA ($[-47.28,+32.17]$~pp, bias $-7.55$~pp); (c) per-class MAE showing Healthy gating ($3.8\to0.5$~pp) against residual BLS, PM, and MD errors.}
+\label{fig:prosp_ba}
+\end{figure}
+
+\subsection{Explainability Comparison, Clinical Visualization, and Limitations}
+Quantitative Grad-CAM evaluation across 80 diseased pilot images (Fig.~\ref{fig:gradcam_bench}) confirmed why weak saliency cannot replace supervised segmentation: ResNet-50 achieved only 50.0\% Pointing Hit Rate, 33.35\% EIL, and 0.3806 Binarized Dice overall, dropping to 25.0\% Hit Rate and 12.4\% EIL on fine BLS specks. On blind $N=50$ diseased foliage, non-HL CAM IoU reached only 0.3698 (Grad-CAM) and 0.3783 (Grad-CAM++), with 50.0\% and 60.0\% Pointing Hit Rates.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_gradcam_benchmark.pdf}
+\caption{Quantitative Grad-CAM explainability metrics across diseased pilot images ($N=80$): (a) Pointing Game Hit Rate (\%); (b) Energy-in-Lesion (\%); (c) Binarized CAM-to-mask Dice overlap.}
+\label{fig:gradcam_bench}
+\end{figure}
+
+To preserve clinical transparency without delegating measurement to coarse heatmaps, Fig.~\ref{fig:prosp_heatmaps} presents an integrated five-layer diagnostic output across untouched prospective leaves: \texttt{YOLO11n\_200} crop, blind manual GT, binary prediction ($\pm$ fold SD), leaf-masked continuous lesion probability $P_{\mathrm{ens}}(\mathrm{lesion}\mid x,y)$, and cluster-clean Grad-CAM++. While $P_{\mathrm{ens}}$ captures sub-threshold powdery mildew signals and suppresses healthy lamina, Grad-CAM++ repeatedly highlights healthy leaf midribs even on correctly classified healthy frames ($P_{\mathrm{HL}}=0.99$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\textwidth]{fig_prospective50_heatmaps.jpg}
+\caption{Integrated multi-layer diagnostic visualization across five untouched \texttt{prospective\_test\_50} leaves spanning all classes: tight \texttt{YOLO11n\_200} crop, blind manual GT, binary prediction $\pm$ SD, continuous lesion probability heatmap ($P_{\mathrm{ens}}$), and Grad-CAM++ cross-check.}
+\label{fig:prosp_heatmaps}
+\end{figure}
+
+Four methodological limitations bound these results: (1) blind MAE (15.45~pp) and wide 95\% LoA ($[-47.28,+32.17]$~pp) on sparse 1--8~px BLS spots and diffuse MD/PM canopies exceed autonomous treatment tolerances; (2) all 2,000 source images originate from a single geographic archive without board-certified phytopathologist sign-off on borderline specks; (3) Step~3A multi-leaf training masks used human-QC-verified SAM2 and teacher proposals (0.8425 IoU) whereas both test sets remained strictly manual; and (4) class-agnostic lesion segmentation relies on upstream classification for pathogen identity.
+
+\subsection{Key Findings}
+\label{sec:key_findings}
+Synthesizing all Phase~I and Phase~II experiments yields four primary empirical findings:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{Tight Isolation Eliminates Whole-Frame Bias:} Replacing full-frame pilot priors (99.7\% area) with 200 tight focal-leaf boxes (\texttt{YOLO11n\_200}) lifted blind localization to 0.9443 IoU (35.3~ms/frame), delivering a $-4.25$~pp MAE gain on pilot-scale segmentation ($p_{\mathrm{holm}}=0.00065^*$) and matching human Oracle crops within 0.05--0.30~pp.
+    \item \textbf{Pretraining and Scaling Drive Generalization:} Resolving the Phase~I initialization confound via \texttt{DualTaskUNet\_ResNet34} cut CV MAE from 8.28 to 6.02~pp ($4.1\times$ faster than Scratch), and scaling supervision from 100 to 200 multi-leaf masks lowered blind MAE to 15.45~pp with compact \texttt{DeepLabV3+} ($R^2=0.711$, $\rho=0.888$, $\kappa_w=0.811$).
+    \item \textbf{Supervised Segmentation Decisively Beats Weak CAMs:} Across every tested backbone, pixel segmentation outperformed cluster-clean \texttt{Grad-CAM} thresholding (33.02~pp) by up to 17.57~pp ($p_{\mathrm{holm}}=0.00001^*$), whereas coarse CAMs failed on punctate BLS specks (25\%--30\% hit rate).
+    \item \textbf{Safe Gating vs.\ Clinical Readiness Bounds:} Orthogonal healthy gating ($\tau_{\mathrm{gate}}=0.85$) suppressed 9/10 healthy leaves (HL MAE $3.75\to0.46$~pp) with 0/40 diseased false zeros, while wide 95\% LoA ($[-47.28,+32.17]$~pp) positions the pipeline for five-band triage rather than autonomous dosing.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+This study established a leakage-controlled two-phase framework for target-leaf localization, pixel-level lesion segmentation, and quantitative foliar severity estimation under cluttered pumpkin canopies. Organizing 2,000 field images into 1,970 perceptual clusters eliminated duplicate leakage, while retraining \texttt{YOLO11n\_200} on 200 tight focal-leaf boxes resolved whole-frame detector collapse ($\mathrm{mAP@50}=0.9999$, blind $N=50$ IoU $=0.9443$ at 35.3~ms/image). Matched $512\times512$ tight-crop experiments resolved the Phase-I encoder initialization confound (\texttt{DualTaskUNet\_ResNet34} 6.02 vs.\ Scratch 8.28~pp cross-validation MAE), and scaling multi-leaf supervision to 200 masks lowered blind MAE to 15.45~pp using compact \texttt{C200 DeepLabV3+} ($R^2=0.711$, $\rho=0.888$, $\kappa_w=0.801$ raw / $0.811$ calibrated and gated), outperforming cluster-clean Grad-CAM thresholding (33.02~pp) by 17.57~pp ($p_{\mathrm{holm}}=0.00001^*$). Combining tight detection, Healthy gating ($9/10$ suppressed, $0/40$ false triggers), leaf-masked lesion probability maps, and Grad-CAM++ overlays provides an auditable clinical workflow whose residual error bounds autonomous spraying until future advances in multi-site cultivar validation, phytopathologist adjudication of borderline speck masks with extreme-tail calibration, and class-conditioned lesion decoding are completed.
+
+\section*{CRediT authorship contribution statement}
+
+
+\section*{Declaration of competing interest}
+
+
+\section*{Funding}
+
+
+
+\section*{Data availability}
+
+{\footnotesize
+\bibliographystyle{elsarticle-num}
+\bibliography{ref}
+}
+
+\end{document}

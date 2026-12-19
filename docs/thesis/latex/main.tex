@@ -1,0 +1,177 @@
+\documentclass[12pt, a4paper, oneside]{book}
+
+% ==============================================================================
+% 1. PAGE GEOMETRY & MARGINS
+% A4 paper; Left = 1.5 in, Right = 0.7 in, Top = 1.0 in, Bottom = 1.5 in
+% ==============================================================================
+\usepackage[
+    a4paper,
+    left=1.5in,
+    right=0.7in,
+    top=1.0in,
+    bottom=1.5in
+]{geometry}
+
+% ==============================================================================
+% 2. FONT & TYPOGRAPHY (Times New Roman / Nimbus Roman equivalent for pdfLaTeX)
+% ==============================================================================
+\usepackage{mathptmx} % Times New Roman font for text and math
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}
+\onehalfspacing % Clean 1.5 line spacing for thesis readability
+
+% ==============================================================================
+% 3. PACKAGES FOR GRAPHICS, TABLES, MATH & REFERENCES
+% ==============================================================================
+\usepackage{microtype} % Faster Overleaf compile while keeping protrusion
+\sloppy                  % allows looser spacing, far fewer hyphens
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\emergencystretch=1.8em
+% Float tuning to eliminate sparse float-only pages
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,plainpages=false,pdfpagelabels]{hyperref}
+\hypersetup{hypertexnames=false}
+\graphicspath{{./}{./figures/}}
+
+% ==============================================================================
+% 4. CHAPTER & SECTION HEADING FORMATTING
+% Chapter title: 18pt Bold; Section: 14pt Bold; Subsection: 12pt Bold
+% ==============================================================================
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{18}{22}\bfseries}
+  {\chaptertitlename\ \thechapter}
+  {8pt}
+  {\fontsize{18}{22}\bfseries}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{18}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{15}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% ==============================================================================
+% 5. HEADERS & FOOTERS (Page Numbers centered at bottom)
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\thepage}
+}
+
+% ==============================================================================
+% 6. STUDENT & THESIS DETAILS (EDIT ONLY THIS SECTION FOR METADATA)
+% ==============================================================================
+\newcommand{\ThesisTitle}{Lesion-Centric Multi-Task Learning for Automated Localization, Segmentation, and Severity Assessment of Pumpkin Leaf Diseases}
+\newcommand{\ThesisType}{Thesis}
+\newcommand{\GroupID}{31S26\_07}
+\newcommand{\DegreeName}{Bachelor of Science}
+\newcommand{\DepartmentName}{Department of Computer Science and Engineering}
+\newcommand{\UniversityName}{Shanto-Mariam University of Creative Technology}
+
+\newcommand{\StudentName}{S. M. Mehrab Hossain Jayeed,  Sumaiya Tabassum, and Pallab Mondal}
+\newcommand{\StudentRoll}{223071033, 223071093, and 223071015}
+\newcommand{\StudentCoverBlock}{%
+  \textbf{S. M. Mehrab Hossain Jayeed (ID No. 223071033)}\\
+  \textbf{Sumaiya Tabassum (ID No. 223071093)}\\
+  \textbf{Pallab Mondal (ID No. 223071015)}%
+}
+\newcommand{\StudentInlineList}{%
+  S.~M.~Mehrab~Hossain~Jayeed (ID No.~223071033), Sumaiya Tabassum (ID No.~223071093), and Pallab Mondal (ID No.~223071015)%
+}
+\newcommand{\SubmissionDate}{December, 2026}
+
+\newcommand{\SupervisorName}{Abdur Rab Dhruba}
+\newcommand{\SupervisorDesignation}{Lecturer}
+
+% Fill External Examiner and Department Head details before final binding/submission:
+\newcommand{\ExternalName}{}
+\newcommand{\ExternalDesignation}{}
+
+% Note: Prior March 2025 department sample listed Sazzad Hossain Bhuiyan as Head (In-Charge); update below if applicable:
+\newcommand{\HeadName}{Faisal Imran}
+\newcommand{\HeadDesignation}{Head (In-Charge)}
+
+% ==============================================================================
+% 7. HELPER MACRO FOR UNNUMBERED FRONT-MATTER HEADINGS (18pt Bold)
+% ==============================================================================
+\newcommand{\frontsection}[1]{%
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}
+  {\noindent\fontsize{18}{22}\bfseries #1\par}
+  \vspace{14pt}
+}
+
+% ==============================================================================
+% BEGIN DOCUMENT
+% ==============================================================================
+\begin{document}
+
+% ==============================================================================
+% MODULAR THESIS CONTENT (SMUCT 4-CHAPTER STRUCTURE)
+% ==============================================================================
+\input{chapters/frontmatter}
+
+% ------------------------------------------------------------------------------
+% MAIN MATTER (Arabic Page Numbering: 1, 2, 3...)
+% Book Target: Minimum 80 pages, Maximum 100 pages
+% ------------------------------------------------------------------------------
+\mainmatter
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_methodology}
+\input{chapters/ch3_results_discussion}
+\input{chapters/ch4_conclusion}
+
+% ==============================================================================
+% REFERENCES (IEEE Format)
+% ==============================================================================
+\cleardoublepage
+\phantomsection
+\renewcommand{\bibname}{References}
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{IEEEtran}
+\bibliography{ref}
+
+% ==============================================================================
+% APPENDIX
+% ==============================================================================
+\appendix
+\input{chapters/appendix}
+
+\end{document}

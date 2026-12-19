@@ -1,0 +1,77 @@
+% ==============================================================================
+% CHAPTER 1: INTRODUCTION (Department Limit: Minimum 5 pages, Maximum 8 pages)
+% ==============================================================================
+\chapter{Introduction}
+\label{ch:introduction}
+
+Pumpkin (\textit{Cucurbita maxima} and \textit{Cucurbita moschata}) is a widely cultivated cucurbit staple across South Asia and tropical agricultural zones, where warm, humid growing seasons expose broad prostrate foliage to rapid fungal, bacterial, and viral epidemics. Bacterial Leaf Spot (\textit{Xanthomonas cucurbitae}), Downy Mildew (\textit{Pseudoperonospora cubensis}), Powdery Mildew (\textit{Podosphaera xanthii}), and aphid-transmitted Mosaic viruses frequently co-occur in open-field cultivation, degrading photosynthetic capacity and reducing marketable fruit yield when intervention is delayed \cite{ref4,ref30}. While modern deep learning pipelines have accelerated automated plant pathology, most published pumpkin studies formulate diagnosis solely as multi-class image classification, predicting a single discrete label for an entire frame without localizing diseased tissue or quantifying percentage severity \cite{ref5,ref6}.
+
+In operational scouting, knowing that a disease is present is rarely sufficient to guide proportional fungicide or bactericide dosing. Agronomists rely on quantitative severity percentages, defined as the proportion of focal leaf area affected by lesions, alongside lesion spatial distribution and early micro-speck screening. Translating laboratory image classifiers into open-field severity estimators fails along two structural fault lines: dense natural canopies introduce severe multi-leaf occlusion (84.0\% in audited field scenes), and classification-based Class Activation Maps (CAMs) highlight whichever texture maximizes softmax class discrimination rather than delineated lesion boundaries \cite{ref27,ref28}. This thesis resolves both bottlenecks through an audited, multi-stage localization, segmentation, and severity quantification pipeline evaluated under zero data leakage and blinded prospective testing. Representative samples of the five-class pathology archive are shown in Fig.~\ref{fig:ch1_5class}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig_dataset_5class.pdf}
+  \caption[Five-class open-field pumpkin leaf dataset]{Representative open-field pumpkin leaf samples across all five categories: (a) BLS, (b) DM, (c) HL, (d) MD, and (e) PM.}
+  \label{fig:ch1_5class}
+\end{figure}
+
+\section{Motivation}
+\label{sec:motivation}
+
+Four converging observations from preliminary data inspection and baseline reproduction motivated a fundamental shift away from naive image-level classification toward spatially grounded multi-task segmentation:
+
+\begin{enumerate}[leftmargin=*, itemsep=4pt]
+  \item \textbf{Prevalence of Multi-Leaf Field Clutter.} Unlike controlled laboratory acquisitions taken over black cloth, open-field pumpkin vines form overlapping prostrate mats interspersed with weeds and neighboring healthy or necrotic blades. A structured visual audit of 200 stratified frames conducted in this work revealed multiple leaves in 84.0\% (168/200) of images and overlapping foliage in 99.5\% (199/200) of images. Without isolating the foreground focal blade, severity ratios computed on uncropped frames become contaminated by neighboring leaf tissue.
+  \item \textbf{Physical Punctures and Leaf Integrity Gaps.} Insect feeding, mechanical wind tearing, and late-stage Powdery Mildew necrosis create physical perforations inside leaf boundaries (observed in 27.0\% of audited samples and 14 of 50 prospective validation samples). Naively dividing total lesion pixels by total foreground pixels leaves unaddressed whether hollow voids distort percentage damage scores, requiring explicit annotation and sensitivity evaluation across standard and hole-corrected definitions.
+  \item \textbf{Failure of Weakly Supervised Attribution Maps.} Weakly supervised explainability tools such as Grad-CAM \cite{ref27} are sometimes proposed as zero-annotation alternatives for severity estimation. However, coarse $7 \times 7$ final convolutional grids smear activation over broad veins and center regions, missing scattered Bacterial Leaf Spot specks (1 to 8 px wide) and firing false activations across completely healthy leaves. Fig.~\ref{fig:ch1_clutter} illustrates how vine overlap, specular glare, and physical holes confound whole-frame analysis.
+  \item \textbf{Hidden Split Leakage and Resolution Degradation.} Inspection of commonly used agricultural benchmarks exposes duplicate or near-duplicate viewpoint frames (perceptual hash twins and cross-class label conflicts) alongside standard $224 \times 224$ or $256 \times 256$ resizing that shrinks fine bacterial specks to sub-pixel blobs. Preventing optimistic reporting requires cryptographic deduplication, held-out cohort isolation, and input resolution scaling matched to the smallest clinically relevant lesion structures.
+\end{enumerate}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.68\textwidth]{fig_cluttered_pm_example.png}
+\caption[Natural canopy clutter on a Powdery Mildew leaf]{Example Powdery Mildew field frame exhibiting overlapping foliage, vineyard shadows, physical holes, and diffuse mycelia~\cite{ref4}.}
+  \label{fig:ch1_clutter}
+\end{figure}
+\newpage
+\section{Literature Review}
+\label{sec:literature_review}
+
+Prior computer-vision research for cucurbit and foliar plant pathology spans four major methodological streams, summarized below with respect to field robustness and quantitative severity suitability.
+
+\subsection{Foliar Classification and Attention Models on Pumpkin}
+A substantial body of recent literature focuses on five-class classification over open-access pumpkin leaf collections. Khandaker et al.\ \cite{ref5} evaluated standard convolutional backbones including ResNet-50 on 2,000 pumpkin images with Grad-CAM overlays, reporting 90.5\% classification accuracy. Khaldi and Kalmoun \cite{ref6} examined transfer-learned DenseNet-121 variants (86.0\% accuracy), while Gakhar et al.\ \cite{ref7} applied DenseNet-121 under 70/20/10 partitioning (94.0\% accuracy) without perceptual duplicate auditing. Lightweight and hybrid attention models have also proliferated: Brar et al.\ \cite{ref9} adopted MobileNetV3-Large for edge screening (88.0\% accuracy), Kumar et al.\ \cite{ref10} investigated tuned ResNet-50 representations (91.0\%), and Bhuria et al.\ \cite{ref8} combined dual feature streams with Convolutional Block Attention Modules (DualFusion-CBAM, reporting 96.0\%). While Iqbal \cite{ref24} proposed custom compact CNN blocks (PlantHealthNet) and Nguyen et al.\ \cite{ref26} analyzed frozen DINOv2 Vision Transformer embeddings across laboratory-to-field shifts, none of these studies provide quantitative pixel masks or calibrated disease severity outputs. Moreover, differing train/test random seeds and unverified near-duplicate frames prevent fair cross-paper accuracy comparisons.
+
+\subsection{Target-Leaf Detection in Cluttered Agricultural Scenes}
+To decouple focal plant organs from grassy backgrounds and neighboring vines, anchor-free single-stage object detectors and detection transformers have gained adoption in field phenotyping. Liu et al.\ \cite{ref2} designed AF-RT-DETR to stabilize real-time tomato disease bounding-box regression under variable lighting, whereas Song et al.\ \cite{ref3} introduced TCLeaf-Net for complex background tea leaf localization and severity estimation. Within cucurbit crops specifically, Li et al.\ \cite{ref11} enhanced lightweight YOLO architectures for pumpkin leaf detection, while Chen et al.\ \cite{ref12}, Liu et al.\ \cite{ref13}, and Xie et al.\ \cite{ref14} adapted Faster R-CNN and improved YOLOv8 modules for greenhouse and field cucumber diseases. A critical pitfall identified when applying detectors to single-subject benchmark images, however, is prior box collapse: if training boxes routinely cover nearly the entire frame, high Intersection over Union (IoU) metrics mask a degenerate regressor that simply predicts image boundaries, failing when confronted with smaller foreground blades or off-center multi-leaf crops.
+
+\subsection{Pixel-Level Leaf and Lesion Semantic Segmentation}
+Direct pixel-wise quantification of both healthy lamina and infected tissue represents the gold standard for disease severity estimation \cite{ref15,ref28}. Zhao et al.\ \cite{ref15} benchmarked lightweight semantic decoders on field severity datasets, demonstrating strong trade-offs between parameter count and boundary recall. Two-stage cascades that separate outer leaf delineation from inner lesion extraction were investigated by Yao et al.\ \cite{ref16} on plum foliage and Dinesh and Lakshmanan \cite{ref23} across multi-disease crops, though cascading two separate backbones doubles parameter footprint and risks propagating first-stage crop errors. Architecture-specific enhancements include transformer-CNN hybrids such as EFS-Former \cite{ref17} and Tomato TransDeepLab \cite{ref19}, self-supervised DINOv2-FCS decoders \cite{ref18}, lightweight LinkNet-ResNet18 pipelines such as PDSNet \cite{ref22} on mulberry leaves, and mobile StripeRust-Pocket networks \cite{ref20}. Furthermore, foundation models such as Segment Anything (SAM and EMSAM) have recently enabled human-in-the-loop pre-segmentation \cite{ref21,ref25,ref29}, though semi-automated pseudo-labels require strict expert quality control to avoid biasing downstream validation against ground-truth field morphology.
+
+\subsection{Weakly Supervised Attribution and Dataset Hygiene Gaps}
+Morellos et al.\ \cite{ref27} compared CNN activation localization against vineyard lesion geometry, noting that Grad-CAM frequently attends to leaf interiors even when peripheral symptoms dominate. Manda et al.\ \cite{ref1} surveyed foundation and multimodal frameworks, warning that uncurated agricultural archives suffer from camera burst duplicates, class-boundary ambiguity, and optimistic data splits. Dong et al.\ \cite{ref28} similarly demonstrated that data-centric annotation standardization yields larger real-world severity gains than marginal backbone modifications. Together, these findings establish three unresolved gaps in automated pumpkin pathology: (i) the absence of multi-layer pixel-level ground truth separating leaf, lesion, and physical hole regions on field images; (ii) the lack of controlled experiments isolating target-leaf detection effects, ImageNet pretraining confounds, and teacher-QC cohort scaling under strict zero-leakage protocols; and (iii) the absence of statistically powered, blinded validation comparing supervised pixel segmentation against weakly supervised Grad-CAM severity surrogates.
+
+\section{Objective}
+\label{sec:objective}
+
+To address the gaps identified above, this thesis establishes five measurable research objectives:
+
+\begin{enumerate}[label=\textbf{O\arabic*:}, leftmargin=*, itemsep=4pt]
+  \item \textbf{Audit Field Clutter and Eliminate Data Leakage:} Conduct a structured 10-criterion canopy clutter audit ($N=200$) and apply perceptual-hash clustering plus MD5 fingerprinting across all 2,000 images to construct a zero-overlap dataset partition alongside multi-annotator polygon masks for both feasibility (\texttt{Test-35}, $N=35$) and blinded prospective (\texttt{Prosp-50}, $N=50$) cohorts.
+  \item \textbf{Eliminate Detector Prior Collapse via Multi-Leaf Localization:} Train and validate a compact \texttt{YOLO11n\_\allowbreak{}200} detector using 200 tight bounding boxes to isolate foreground focal pumpkin leaves inside multi-leaf canopies, pairing it with a leakage-free Stage-0 \texttt{ResNet-50} Healthy Confidence Gate ($\tau_{\mathrm{gate}} = 0.85$) and aspect-safe 4\%-padded $512 \times 512$ letterboxing.
+  \item \textbf{Benchmark Dual-Task vs.\ Single-Head Segmentation Architectures:} Formulate and compare a randomly initialized four-stage \texttt{DualTaskUNet} against ImageNet-pretrained backbones (\texttt{DualTaskUNet\_\allowbreak{}ResNet34}, \texttt{TwoStageUNet}, \texttt{LinkNet-ResNet18}, and \texttt{DeepLabV3+-MobileNetV2}), isolating encoder initialization effects, $100 \rightarrow 200$ SAM2-teacher-QC cohort scaling, and end-to-end out-of-fold probability threshold calibration.
+  \item \textbf{Quantify Foliar Severity, Hole Sensitivity, and Ordinal Agreement:} Compute standard foliar severity (Eq.~\ref{eq:sev_std}), hole-corrected net severity (Eq.~\ref{eq:sev_net}), Bland--Altman limits of agreement, five-band agronomic ordinal weighted kappa ($\kappa_w$), and pre-specified Holm--Bonferroni adjusted Wilcoxon tests comparing end-to-end localization cascades against full-frame inputs, oracle upper bounds, and weakly supervised \texttt{Grad-CAM} / \texttt{Grad-CAM++} baselines.
+  \item \textbf{Validate Clinical Interpretability via Continuous Probability Mapping:} Quantitatively benchmark continuous five-fold ensemble lesion probability maps ($P_{\mathrm{ens}}$) against \texttt{Grad-CAM} and \texttt{Grad-CAM++} saliency using Pointing Game hit rates, Energy-in-Lesion (EIL), and CAM-to-mask IoU, verifying whether pixel segmentation overcomes coarse CAM failure on punctate lesions.
+\end{enumerate}
+
+\section{Thesis Outline}
+\label{sec:thesis_outline}
+
+The remainder of this thesis book is organized across three subsequent chapters and supplementary appendices:
+
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+  \item \textbf{Chapter 2 (Methodology):} Details the two-phase experimental architecture, 2,000-image hygiene audit, three-layer manual and SAM2-assisted annotation SOP, BLS micro-speck resolution analysis, Stage-0 classification baselines and confidence gating, Stage-1 \texttt{YOLO11n\_\allowbreak{}200} localization and letterboxing algorithms, Stage-2 segmentation architectures, composite Focal-Dice losses, out-of-fold calibration, and statistical power design.
+  \item \textbf{Chapter 3 (Results and Discussion):} Reports quantitative and qualitative evaluations across replicated classifiers, DINOv2 linear probes, Stage-1 target-leaf box IoU benchmarks, 5-fold cross-validation at $512 \times 384$ and $512 \times 512$, \texttt{Test-35} feasibility ablation, blinded \texttt{Prosp-50} prospective generalization with Holm--Bonferroni hypothesis testing, ordinal kappa matrices, hole sensitivity, and Grad-CAM explainability audits alongside literature synthesis and failure analysis.
+  \item \textbf{Chapter 4 (Conclusion and Future Work):} Synthesizes core engineering and scientific findings mapped to Objectives \textbf{O1}--\textbf{O5}, discusses boundary limitations, and outlines concrete avenues for agronomic field deployment and foundation-model distillation.
+  \item \textbf{References and Appendices:} Lists 30 IEEE-formatted citations followed by Appendix A (clutter scoring rubric, co-author allocations, and class clutter distribution), Appendix B (full 50-image blinded and 35-image locked prediction ledgers), and Appendix C (unified hyperparameters, layer-wise tensor budgets, and run log).
+\end{itemize}

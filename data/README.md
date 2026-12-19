@@ -1,38 +1,49 @@
-# Dataset Documentation & Access Guide
+# Dataset Documentation
 
-## Primary Field Dataset
-* **Name:** Pumpkin Leaf Diseases Dataset (from Bangladesh)
-* **Publisher / Author:** Tahmid Mir (2023)
-* **Platform:** Kaggle
-* **URL:** [https://www.kaggle.com/datasets/tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh](https://www.kaggle.com/datasets/tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh)
-* **Format:** 2,000 in-field RGB images ($800 \times 600$ pixels) across 5 balanced classes (400 images per class):
-  1. `Bacterial Leaf Spot` (BLS) — *Xanthomonas cucurbitae*
-  2. `Downy Mildew` (DM) — *Pseudoperonospora cubensis*
-  3. `Healthy Leaf` (HL) — Control
-  4. `Mosaic Disease` (MD) — Viral complex (PRSV / WMV / ZYMV)
-  5. `Powdery Mildew` (PM) — *Podosphaera xanthii*
+## Source dataset
 
-### Download Instructions via Kaggle API
+- **Name:** Pumpkin Leaf Diseases Dataset from Bangladesh
+- **Publisher:** Tahmid Mir
+- **Source:** [Kaggle dataset page](https://www.kaggle.com/datasets/tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh)
+- **Size:** 2,000 field images across five balanced classes (400 images per class): Bacterial Leaf Spot (BLS), Downy Mildew (DM), Healthy Leaf (HL), Mosaic Disease (MD), and Powdery Mildew (PM).
+
+The full source dataset is not mirrored by this repository. Follow Kaggle's current access and reuse terms. To download with the Kaggle CLI, configure credentials outside the repository and run:
+
 ```bash
-# Ensure kaggle.json API key is in ~/.kaggle/
-kaggle datasets download -d tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh
-unzip -q pumpkin-leaf-diseases-dataset-from-bangladesh.zip -d data/raw/
+kaggle datasets download -d tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh --unzip -p data/raw
 ```
 
----
+Do not commit Kaggle credentials or private keys. Some notebooks use environment-specific paths; update their dataset-root settings to match the download location.
 
-## Benchmark Ground Truth & Subsets
+## Audits, annotations, and cohorts
 
-### 1. 80-Image 4-Class Pilot Segmentation Benchmark
-* **Composition:** 80 field images (20 Downy Mildew, 20 Healthy Leaf, 20 Mosaic Disease, 20 Powdery Mildew).
-* **Ground Truth Annotations:**
-  - `M_leaf`: Binary polygon mask isolating the primary focal leaf lamina.
-  - `M_lesion`: Pathological lesion mask within the focal leaf.
-* **Bacterial Leaf Spot (BLS) Status:** Withheld from the pilot benchmark pending expert plant pathology review due to miniature punctate morphology (1–3 mm).
-* **Severity Calculation:**
-  $$\text{Severity (\%)} = \frac{|M_{\text{lesion}} \cap M_{\text{leaf}}|}{|M_{\text{leaf}}|} \times 100\%$$
+- **Canopy audit:** 200 images (40 per class), with 84.0% containing more than one leaf. The completed audit is in `dataset_audit_sheet_200_completed.xlsx`; the original scoring sheet is `dataset_audit_sheet_200.xlsx`.
+- **Duplicate hygiene:** The thesis reports 1,970 perceptual-hash clusters from the source corpus, eight twin/conflict frames quarantined, and a 1,882-image zero-overlap pool for the leakage-controlled experiments. These are reported cohort counts; do not infer split membership from the counts alone.
+- **Ground truth:** 200 focal-leaf bounding boxes and 285 pixel-mask annotations across the study phases. Mask layers represent the target leaf, lesions, and physical holes. LabelMe exports are stored under `annotations/`.
+- **Evaluation cohorts:** Five-fold segmentation cross-validation, independent Test-35, and blinded prospective Prosp-50. Keep held-out IDs out of training and calibration.
 
-### 2. Standardized 200-Image Field Clutter Audit Protocol
-* Located in `data/dataset_audit_sheet_200.xlsx`.
-* Pre-declared protocol scoring 10 structured criteria across 40 stratified images per class (seed 42).
-* Evaluates multi-leaf presence, background weed clutter, lighting glare, and lesion boundary sharpness with a pre-declared 25% decision rule for upstream detection necessity.
+## Split manifests and related files
+
+The tracked manifests under `data/splits/` include:
+
+- `cv5_segmentation_splits.json` — five-fold segmentation assignments.
+- `pilot_100_manifest.csv` and `pilot_100_severity_annotations.csv` — pilot cohort and severity annotations.
+- `independent_test_35.txt` and `independent_test_35_metadata.json` — independent Test-35 identifiers and metadata.
+- `clean_resnet50_excluded_35.json` and `split_801010_clean_excl35_seed42.json` — classifier split definitions.
+
+Use the manifests and the relevant notebook together; do not create new random splits when reproducing reported evaluations.
+
+## Severity definitions
+
+Standard severity is the percentage of target-leaf pixels labeled as lesion. The hole-corrected score removes physical holes from the leaf-area denominator:
+
+$$
+S_{\mathrm{std}} =
+\frac{|M_{\mathrm{lesion}} \cap M_{\mathrm{leaf}}|}
+{|M_{\mathrm{leaf}}|}\times 100\%, \qquad
+S_{\mathrm{net}} =
+\frac{|M_{\mathrm{lesion}} \cap M_{\mathrm{leaf}}|}
+{|M_{\mathrm{leaf}}|-|M_{\mathrm{hole}}|}\times 100\%.
+$$
+
+Refer to the final manuscript and thesis in [`../docs/`](../docs/) for annotation protocol, cohort construction, and evaluation details.

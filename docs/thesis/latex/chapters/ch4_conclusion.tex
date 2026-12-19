@@ -1,0 +1,35 @@
+% ==============================================================================
+% CHAPTER 4: CONCLUSION AND FUTURE WORK (Department Limit: Min 2p, Max 4p)
+% ==============================================================================
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+\label{sec:conc_summary}
+
+This thesis established an end-to-end, leakage-free diagnostic pipeline for pumpkin (\textit{Cucurbita maxima} and \textit{Cucurbita moschata}) foliar disease localization, semantic segmentation, and percentage severity estimation under natural multi-leaf field clutter. Evaluating all five research objectives (\textbf{O1}--\textbf{O5}) across locked feasibility (\texttt{Test-35}) and single-pass blinded prospective (\texttt{Prosp-50}) cohorts yields four core conclusions:
+
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Canopy Clutter Requires Tight Target Isolation and Clean Splits:} Audited field imagery exhibits 84.0\% multi-leaf clutter and 99.5\% adjacent foliage overlap, causing uncropped whole-frame scoring to conflate neighboring leaves. Purifying 2,000 raw photos into 1,882 cluster-clean images and retraining \texttt{YOLO11n\_\allowbreak{}200} on 200 tight bounding boxes lifted blind box IoU to \textbf{0.944} with zero missed leaves, matching human oracle crop accuracy within $0.30\ \mathrm{pp}$ ($p_{\mathrm{Holm}} \ge 0.526$).
+  \item \textbf{Resolution Preservation, Pretraining, and Cohort Scaling Drive Generalization:} Preserving $512 \times 512$ aspect-safe crop scale prevents sub-5\,px Bacterial Leaf Spot symptom erasure observed at $256 \times 256$. Paired ablations showed that ImageNet encoder initialization (\texttt{DeepLabV3+-MV2} and \texttt{ResNet-34}) plus multi-leaf SAM2-teacher-QC scaling ($100 \rightarrow 200$ masks) cut blinded error substantially, with \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} achieving \textbf{15.45~pp} raw MAE ($R^2 = 0.711$, $\rho = 0.888$) and \texttt{LinkNet-R18} attaining \textbf{0.558} Lesion Dice and \textbf{66.0\%} five-band grade accuracy ($\kappa_w = 0.837$ raw / $0.813$ calibrated). Physical holes shifted cohort MAE by just $+0.05\ \mathrm{pp}$.
+  \item \textbf{Pixel Segmentation Decisively Outperforms Weak CAM Surrogates:} Pre-specified $k=4$ Holm--Bonferroni Wilcoxon tests confirmed that all five pixel segmentation models beat intra-leaf \texttt{ResNet-50 Grad-CAM} ($p_{\mathrm{Holm}} < 0.001$), led by a \textbf{$-17.57\ \mathrm{pp}$} margin for \texttt{DeepLabV3+}. Weak attribution failed regularly on discrete Bacterial Leaf Spot ($25\%$--$30\%$ hit rate), whereas the Stage-0 gate ($\tau_{\mathrm{gate}} = 0.85$) eliminated 9 of 10 healthy false alarms ($3.75 \rightarrow 0.46\ \mathrm{pp}$) with zero false zeroing on diseased leaves.
+  \item \textbf{Clinical Utility Aligns Best With Five-Band Screening:} Stratified diagnostics show highest reliability on healthy leaves and severe infections ($>50\%$), whereas mid-range bacterial specks and fuzzy mosaic margins drive wider single-frame variance, positioning the tool cleanly for five-band ordinal canopy triage ($\kappa_w = 0.81$--$0.84$).
+\end{enumerate}
+
+\paragraph{Overall Thesis Verdict.} Decoupling learned tight-leaf localization from ImageNet-initialized, multi-scale semantic segmentation and high-confidence healthy gating provides a statistically validated, leakage-free framework for field pumpkin severity assessment. While absolute per-leaf percentage error retains moderate scatter on faint scattered specks and coalescent mosaic mottling, the complete cascade resolves multi-leaf canopy distortion and proves significantly superior to weakly supervised CAM baselines for practical five-band agronomic screening.
+
+\section{Limitations}
+\label{sec:conc_limits}
+
+Four practical boundaries frame deployment scope: (i) all clean partitions trace back to one 2,000-image source archive, leaving multi-season cross-farm generalization untested; (ii) mid-severity bacterial spot and severe mosaic mottling still yield $\sim 20\ \mathrm{pp}$ MAE, favoring multi-leaf canopy averaging over single-leaf precision metrology; (iii) Stage-0 \texttt{BLS}/\texttt{PM} class confusion caused Stratum~$S_1$ thresholding to over-prune faint Powdery Mildew hazes; and (iv) five-fold TTA ensembling multiplies single-frame compute five-fold relative to a single distilled student.
+
+\section{Future Work}
+\label{sec:conc_future}
+
+Four focused engineering steps extend this foundation:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Soft-Probability Integration \& Dedicated PM Calibration:} Replace hard binary thresholding on diffuse Powdery Mildew and Mosaic disease with continuous expected probability severity ($\sum P_{\mathrm{ens}} / |M_{\mathrm{leaf}}|$) or an isolated PM stratum.
+  \item \textbf{External Multi-Site Field Validation:} Collect and polygonize multi-season pumpkin images across varied regions, smartphone cameras, and cultivars to establish cross-domain recalibration curves.
+  \item \textbf{Single-Pass Knowledge Distillation for Edge Inference:} Distill five-fold \texttt{DeepLabV3+-MV2} probability maps into a quantized single-student mobile model targeting sub-50~ms on-device latency.
+  \item \textbf{Joint Cropped Classification Head \& Multi-Rater Trials:} Attach an auxiliary disease-routing head to the Stage-2 cropped encoder to eliminate whole-frame clutter confusion and benchmark against multi-pathologist ratings.
+\end{enumerate}

@@ -1,0 +1,513 @@
+% ==============================================================================
+% APPENDICES (SMUCT Format: Appendix A, B, C after IEEE References)
+% ==============================================================================
+
+\chapter{Canopy Clutter Audit SOP, Class Breakdown, and Quarantine Ledger}
+\label{app:sop_annotators}
+
+To ensure strict methodological transparency across the 200-image canopy clutter audit, the 2,000-image perceptual deduplication pass, and multi-annotator Phase~II mask curation, Tables~\ref{tab:app_rubric}--\ref{tab:app_clutter_class} record the complete SOP coding guidelines, co-author workload allocations, and per-class leaf count distributions.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ten-Criterion Field Canopy Clutter Audit Standard Operating Procedure (SOP)}
+  \label{tab:app_rubric}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{p{4.3cm} p{9.2cm}}
+    \toprule
+    \textbf{Scoring Criterion} & \textbf{Visual Coding Standard \& Edge-Case Convention} \\
+    \midrule
+    \texttt{num\_\allowbreak{}leaves\_\allowbreak{}visible} & Discrete ordinal count $\{1, 2, 3, 4+\}$; fragments occupying $>2$--$3\%$ of frame area counted as distinct leaves. Triggers Stage-1 detector above $25\%$. \\
+    \texttt{focal\_\allowbreak{}leaf\_\allowbreak{}obvious} & Binary indicator ($1$ if a primary centered leaf blade dominates diagnostic intent; $0$ otherwise). \\
+    \texttt{healthy\_\allowbreak{}neighbours} & Binary indicator ($1$ if adjacent asymptomatic foliage or dense turf appears inside the camera viewport). \\
+    \texttt{diffuse\_\allowbreak{}yellowing} & Binary indicator ($1$ for soft non-demarcated chlorotic gradients across the focal lamina). \\
+    \texttt{dead\_\allowbreak{}tissue} & Binary indicator ($1$ for brown desiccated or senescent necrotic tissue on the focal blade). \\
+    \texttt{physical\_\allowbreak{}holes} & Binary indicator ($1$ for chewing defects, tears, or necrotic lamina dropouts internal to the focal margin). \\
+    \texttt{background\_\allowbreak{}weeds} & Binary indicator ($1$ for recognizable competing non-cucurbit stems or broadleaves in field backdrop). \\
+    \texttt{natural\_\allowbreak{}lighting} & Binary indicator ($1$ for ambient outdoor solar illumination with specular glare or foliage shadows). \\
+    \texttt{focal\_\allowbreak{}boundary\_\allowbreak{}clear} & Three-level score: clear ($37.0\%$), partially occluded by overlapping stems/petioles ($62.5\%$), or heavily obscured ($0.5\%$). \\
+    \texttt{lesion\_\allowbreak{}boundary\_\allowbreak{}sharp} & Three-level score resolving diffuse ($21.0\%$), moderate ($61.5\%$), or crisp ($17.5\%$) symptomatic margins; mixed cases scored by dominant morphology. \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Annotation Allocation Across Phase~II Bounding-Box, QC, and Blind Test Cohorts}
+  \label{tab:app_workload}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{p{5.4cm}ccc r}
+    \toprule
+    \textbf{Annotator} & \textbf{Step~1 Boxes} & \textbf{Step~3 Train QC} & \textbf{Step~3 Blind 50} & \textbf{Total} \\
+    \midrule
+    S.~M.~M.~H.~Jayeed (ID 223071033) & 34 & 34 & 17 & 85 \\
+    Pallab~Mondal (ID 223071015) & 33 & 33 & 17 & 83 \\
+    Sumaiya~Tabassum (ID 223071093) & 33 & 33 & 16 & 82 \\
+    \midrule
+    \textbf{Cohort Total} & \textbf{100} & \textbf{100} & \textbf{50} & \textbf{250} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Per-Class Visible Leaf Clutter Counts and Multi-Leaf Prevalence in the $N=200$ Audit}
+  \label{tab:app_clutter_class}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Pathology Category} & \textbf{Audited ($N$)} & \textbf{Multi-Leaf ($>1$)} & \textbf{Multi-Leaf Rate (\%)} & \textbf{Cohort Notes} \\
+    \midrule
+    Bacterial Leaf Spot (BLS) & 40 & 37 & 92.5\% & Severe vine overlap around focal margin \\
+    Downy Mildew (DM) & 40 & 33 & 82.5\% & Broad chlorotic lamina surrounded by turf \\
+    Healthy Leaf (HL) & 40 & 31 & 77.5\% & Overlapping healthy canopy layers \\
+    Mosaic Disease (MD) & 40 & 38 & 95.0\% & Highest multi-leaf incidence across classes \\
+    Powdery Mildew (PM) & 40 & 29 & 72.5\% & Two near-duplicate frames surfaced (\texttt{PM\_\allowbreak{}0159/0142}) \\
+    \midrule
+    \textbf{Full Audit Distribution} & \textbf{200} & \textbf{168} & \textbf{84.0\%} & Leaves $\{1{:}32,\, 2{:}38,\, 3{:}43,\, 4+{:}87\}$; 65.0\% strict floor \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\section{Complete 30-Pair Perceptual-Hash Duplicate Cluster Registry}
+\label{app:sec_clusters30}
+
+Auditing all 2,000 raw leaf photographs grouped images into 1,940 singletons and exactly 30 multi-image size-2 duplicate clusters ($60$ files total, \texttt{dataset\_\allowbreak{}hygiene\_\allowbreak{}audit\_\allowbreak{}2000.csv}). Table~\ref{tab:app_cluster_30} catalogs all 30 twin pairs with cluster identifiers, resolution geometry, 6-character MD5 checksum prefixes, and disposition decisions prior to clean train/validation/test partitioning.
+
+\begin{singlespace}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{longtable}{@{} c c l l c c l @{}}
+  \caption{All 30 Size-2 Perceptual-Hash Duplicate Clusters Identified Across the 2,000-Image Corpus}
+  \label{tab:app_cluster_30} \\
+  \toprule
+  \textbf{CID} & \textbf{Class} & \textbf{Image Member A} & \textbf{Image Member B} & \textbf{Dimensions (px)} & \textbf{MD5 Prefixes} & \textbf{Hygiene Disposition} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{7}{@{}l}{\small\textit{Table~\ref{tab:app_cluster_30} continued from previous page}} \\
+  \toprule
+  \textbf{CID} & \textbf{Class} & \textbf{Image Member A} & \textbf{Image Member B} & \textbf{Dimensions (px)} & \textbf{MD5 Prefixes} & \textbf{Hygiene Disposition} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{7}{r@{}}{\small\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+335 & BLS & \texttt{BLS (400)} & \texttt{BLS (91)} & 3000x4000/800x600 & \texttt{9462e5/1567e7} & 1 seg / 1 dedup \\
+420 & DM/MD & \texttt{DM (118)} & \texttt{MD (389)} & 800x600/600x800 & \texttt{bced82/af519a} & \textbf{Quar.\ (Cross-cls)} \\
+677 & DM & \texttt{DM (35)} & \texttt{DM (36)} & 800x600 & \texttt{cf92b1/e15110} & 1 seg / 1 dedup \\
+793 & DM/MD & \texttt{DM (95)} & \texttt{MD (400)} & 800x600 & \texttt{ba615b/cc53b4} & \textbf{Quar.\ (Cross-cls)} \\
+955 & HL & \texttt{HL (240)} & \texttt{HL (251)} & 800x600 & \texttt{2676a7/8dd754} & Clean pool (1 kept) \\
+1112 & HL & \texttt{HL (383)} & \texttt{HL (398)} & 800x599 & \texttt{9195bd/236fff} & Clean pool (1 kept) \\
+1242 & MD & \texttt{MD (140)} & \texttt{MD (149)} & 800x600 & \texttt{2d4dce/5611f8} & Clean pool (1 kept) \\
+1256 & MD & \texttt{MD (154)} & \texttt{MD (159)} & 800x600 & \texttt{b59850/173e1c} & Clean pool (1 kept) \\
+1261 & MD & \texttt{MD (16)} & \texttt{MD (33)} & 800x600/600x800 & \texttt{6bc176/201f79} & Clean pool (1 kept) \\
+1273 & MD & \texttt{MD (170)} & \texttt{MD (191)} & 800x600 & \texttt{d59d4d/21170a} & Clean pool (1 kept) \\
+1274 & MD & \texttt{MD (171)} & \texttt{MD (176)} & 600x800 & \texttt{394d8d/ae4c7d} & Clean pool (1 kept) \\
+1286 & MD & \texttt{MD (183)} & \texttt{MD (192)} & 800x600 & \texttt{2764ae/799305} & 1 seg / 1 dedup \\
+1305 & MD & \texttt{MD (201)} & \texttt{MD (217)} & 600x800 & \texttt{794c77/a5bcd5} & \textbf{Quar.\ (T35 twin)} \\
+1320 & MD & \texttt{MD (215)} & \texttt{MD (281)} & 578x800/800x600 & \texttt{27087c/a0af2f} & Clean pool (1 kept) \\
+1321 & MD & \texttt{MD (216)} & \texttt{MD (220)} & 600x800/800x600 & \texttt{cfaabe/788699} & Clean pool (1 kept) \\
+1365 & MD & \texttt{MD (258)} & \texttt{MD (397)} & 800x600/607x800 & \texttt{f8b530/36120a} & Clean pool (1 kept) \\
+1397 & MD & \texttt{MD (288)} & \texttt{MD (354)} & 600x800 & \texttt{d2e7d8/445a55} & 1 seg / 1 dedup \\
+1400 & MD & \texttt{MD (290)} & \texttt{MD (297)} & 600x800/800x600 & \texttt{156783/e8f858} & Clean pool (1 kept) \\
+1422 & MD & \texttt{MD (310)} & \texttt{MD (353)} & 600x800/800x600 & \texttt{eace3c/cb2d8f} & Clean pool (1 kept) \\
+1434 & MD & \texttt{MD (321)} & \texttt{MD (327)} & 800x600/600x800 & \texttt{83b680/a26e71} & Clean pool (1 kept) \\
+1445 & MD/PM & \texttt{MD (333)} & \texttt{PM (394)} & 800x600 & \texttt{40ca7d/4577b5} & \textbf{Quar.\ (Cross-cls)} \\
+1452 & MD & \texttt{MD (34)} & \texttt{MD (51)} & 800x600/600x800 & \texttt{4f6c08/443c1a} & Clean pool (1 kept) \\
+1483 & MD & \texttt{MD (37)} & \texttt{MD (68)} & 800x600/600x800 & \texttt{353a37/919f22} & Clean pool (1 kept) \\
+1493 & MD & \texttt{MD (379)} & \texttt{MD (386)} & 600x800 & \texttt{61db57/1aaadb} & 1 seg / 1 dedup \\
+1539 & MD & \texttt{MD (64)} & \texttt{MD (76)} & 600x800/800x600 & \texttt{a57411/fd71bc} & 1 seg / 1 dedup \\
+1594 & PM & \texttt{PM (115)} & \texttt{PM (123)} & 800x599 & \texttt{ad7729/4ee7be} & Clean pool (1 kept) \\
+1704 & PM & \texttt{PM (215)} & \texttt{PM (220)} & 800x599 & \texttt{c83ba7/0c5701} & Clean pool (1 kept) \\
+1724 & PM & \texttt{PM (234)} & \texttt{PM (240)} & 800x599 & \texttt{284cd5/b119fa} & Clean pool (1 kept) \\
+1830 & PM & \texttt{PM (330)} & \texttt{PM (331)} & 800x600 & \texttt{c9441f/c9441f} & \textbf{Quar.\ (P50 twin)} \\
+1877 & PM & \texttt{PM (374)} & \texttt{PM (380)} & 800x600 & \texttt{a999bf/b2db36} & Clean pool (1 kept) \\
+\end{longtable}
+\end{singlespace}
+
+\FloatBarrier
+\chapter{Image-Level Validation Ledgers (\texttt{Prosp-50} and \texttt{Test-35})}
+\label{app:prosp50_ledger}
+
+\section{Blinded Prospective Cohort (\texttt{Prosp-50}, $N=50$)}
+\label{app:sec_prosp50}
+
+Table~\ref{tab:app_prosp50_all} records every individual photograph across all 50 blinded prospective images (abbreviated cleanly from \texttt{CLS\_\allowbreak{}PROSP\_\allowbreak{}XXXX} to \texttt{CLS\_\allowbreak{}PXXXX}) evaluated via \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MobileNetV2} paired with \texttt{YOLO11n\_\allowbreak{}200} cropping and the \texttt{ResNet-50 Cluster-Dedup} Confidence Gate ($\tau_{\mathrm{gate}} = 0.85$). All severities and errors are reported in percentage points ($\%$).
+
+\begin{singlespace}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{longtable}{@{} l c r r r c c c r r r c @{}}
+  \caption{Image-by-Image Blind Prospective Evaluation (\texttt{Prosp-50}, $N=50$, \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} Pipeline~\texttt{B\_\allowbreak{}yolo200})}
+  \label{tab:app_prosp50_all} \\
+  \toprule
+  \textbf{Sample ID} & \textbf{Cls} & \textbf{Hole} & \textbf{GT Std} & \textbf{GT Net} & \textbf{R50} & \textbf{$p_{\mathrm{HL}}$} & \textbf{Gate} & \textbf{Raw} & \textbf{Cal+G} & \textbf{|Err|} & \textbf{Dice} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{12}{@{}l}{\small\textit{Table~\ref{tab:app_prosp50_all} continued from previous page}} \\
+  \toprule
+  \textbf{Sample ID} & \textbf{Cls} & \textbf{Hole} & \textbf{GT Std} & \textbf{GT Net} & \textbf{R50} & \textbf{$p_{\mathrm{HL}}$} & \textbf{Gate} & \textbf{Raw} & \textbf{Cal+G} & \textbf{|Err|} & \textbf{Dice} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{12}{r@{}}{\small\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+\texttt{BLS\_\allowbreak{}P0052} & BLS & 0 & 1.26 & 1.26 & BLS & 0.01 & 0 & 0.83 & 0.14 & 1.12 & 0.000 \\
+\texttt{BLS\_\allowbreak{}P0090} & BLS & 789 & 2.55 & 2.56 & BLS & 0.15 & 0 & 0.07 & 0.00 & 2.55 & 0.035 \\
+\texttt{BLS\_\allowbreak{}P0103} & BLS & 0 & 39.42 & 39.42 & BLS & 0.17 & 0 & 0.01 & 0.00 & 39.42 & 0.000 \\
+\texttt{BLS\_\allowbreak{}P0118} & BLS & 0 & 4.26 & 4.26 & BLS & 0.02 & 0 & 1.52 & 0.01 & 4.25 & 0.124 \\
+\texttt{BLS\_\allowbreak{}P0166} & BLS & 1,347 & 19.26 & 19.51 & HL & 0.53 & 0 & 1.20 & 0.03 & 19.23 & 0.173 \\
+\texttt{BLS\_\allowbreak{}P0263} & BLS & 0 & 49.71 & 49.71 & BLS & 0.09 & 0 & 0.28 & 0.03 & 49.68 & 0.001 \\
+\texttt{BLS\_\allowbreak{}P0284} & BLS & 0 & 99.91 & 99.91 & BLS & 0.03 & 0 & 89.03 & 78.85 & 21.06 & 0.963 \\
+\texttt{BLS\_\allowbreak{}P0294} & BLS & 0 & 98.66 & 98.66 & BLS & 0.03 & 0 & 81.36 & 59.69 & 38.97 & 0.890 \\
+\texttt{BLS\_\allowbreak{}P0329} & BLS & 0 & 3.95 & 3.95 & BLS & 0.01 & 0 & 34.03 & 24.91 & 20.96 & 0.132 \\
+\texttt{BLS\_\allowbreak{}P0344} & BLS & 837 & 4.65 & 4.67 & PM & 0.00 & 0 & 40.67 & 9.31 & 4.66 & 0.145 \\
+\texttt{DM\_\allowbreak{}P0017} & DM & 3,143 & 40.92 & 41.40 & DM & 0.02 & 0 & 66.75 & 68.34 & 27.41 & 0.563 \\
+\texttt{DM\_\allowbreak{}P0071} & DM & 0 & 53.05 & 53.05 & BLS & 0.04 & 0 & 40.94 & 23.61 & 29.44 & 0.651 \\
+\texttt{DM\_\allowbreak{}P0072} & DM & 0 & 41.33 & 41.33 & DM & 0.01 & 0 & 62.20 & 64.13 & 22.80 & 0.500 \\
+\texttt{DM\_\allowbreak{}P0074} & DM & 0 & 73.61 & 73.61 & DM & 0.09 & 0 & 57.20 & 59.08 & 14.53 & 0.847 \\
+\texttt{DM\_\allowbreak{}P0080} & DM & 0 & 85.14 & 85.14 & DM & 0.00 & 0 & 74.43 & 76.23 & 8.91 & 0.787 \\
+\texttt{DM\_\allowbreak{}P0182} & DM & 0 & 22.66 & 22.66 & DM & 0.00 & 0 & 42.76 & 46.78 & 24.12 & 0.529 \\
+\texttt{DM\_\allowbreak{}P0338} & DM & 0 & 99.42 & 99.42 & DM & 0.02 & 0 & 80.56 & 82.05 & 17.37 & 0.898 \\
+\texttt{DM\_\allowbreak{}P0341} & DM & 0 & 67.13 & 67.13 & DM & 0.00 & 0 & 66.55 & 68.92 & 1.79 & 0.842 \\
+\texttt{DM\_\allowbreak{}P0345} & DM & 0 & 58.35 & 58.35 & DM & 0.00 & 0 & 61.12 & 62.70 & 4.35 & 0.905 \\
+\texttt{DM\_\allowbreak{}P0380} & DM & 1,261 & 98.26 & 99.10 & DM & 0.03 & 0 & 85.19 & 86.46 & 11.80 & 0.947 \\
+\texttt{HL\_\allowbreak{}P0028} & HL & 0 & 0.00 & 0.00 & HL & 0.99 & 1 & 0.10 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0154} & HL & 0 & 0.00 & 0.00 & HL & 0.98 & 1 & 0.09 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0156} & HL & 0 & 0.00 & 0.00 & HL & 0.98 & 1 & 0.01 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0181} & HL & 0 & 0.00 & 0.00 & HL & 0.99 & 1 & 0.24 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0187} & HL & 0 & 0.00 & 0.00 & HL & 0.99 & 1 & 0.00 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0204} & HL & 0 & 0.00 & 0.00 & HL & 1.00 & 1 & 0.00 & 0.00 & 0.00 & 1.000 \\
+\texttt{HL\_\allowbreak{}P0219} & HL & 0 & 0.00 & 0.00 & HL & 0.98 & 1 & 0.02 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0298} & HL & 0 & 0.00 & 0.00 & HL & 0.51 & 0 & 36.93 & 4.56 & 4.56 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0305} & HL & 0 & 0.00 & 0.00 & HL & 0.96 & 1 & 0.10 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}P0341} & HL & 255 & 0.00 & 0.00 & HL & 0.99 & 1 & 0.02 & 0.00 & 0.00 & 0.000 \\
+\texttt{MD\_\allowbreak{}P0025} & MD & 0 & 99.92 & 99.92 & MD & 0.00 & 0 & 96.07 & 97.13 & 2.78 & 0.977 \\
+\texttt{MD\_\allowbreak{}P0044} & MD & 0 & 99.77 & 99.77 & MD & 0.00 & 0 & 73.57 & 75.55 & 24.21 & 0.814 \\
+\texttt{MD\_\allowbreak{}P0104} & MD & 352 & 84.88 & 85.03 & MD & 0.00 & 0 & 58.08 & 60.53 & 24.35 & 0.722 \\
+\texttt{MD\_\allowbreak{}P0117} & MD & 0 & 52.40 & 52.40 & MD & 0.00 & 0 & 51.65 & 53.84 & 1.44 & 0.841 \\
+\texttt{MD\_\allowbreak{}P0118} & MD & 0 & 85.28 & 85.28 & MD & 0.01 & 0 & 52.33 & 54.77 & 30.51 & 0.707 \\
+\texttt{MD\_\allowbreak{}P0225} & MD & 1,939 & 96.60 & 97.43 & MD & 0.01 & 0 & 98.34 & 98.63 & 2.03 & 0.980 \\
+\texttt{MD\_\allowbreak{}P0306} & MD & 0 & 94.62 & 94.62 & MD & 0.03 & 0 & 40.52 & 43.60 & 51.02 & 0.542 \\
+\texttt{MD\_\allowbreak{}P0317} & MD & 0 & 98.45 & 98.45 & MD & 0.00 & 0 & 70.60 & 72.44 & 26.01 & 0.860 \\
+\texttt{MD\_\allowbreak{}P0320} & MD & 0 & 93.52 & 93.52 & MD & 0.02 & 0 & 64.81 & 67.11 & 26.42 & 0.824 \\
+\texttt{MD\_\allowbreak{}P0394} & MD & 0 & 99.90 & 99.90 & MD & 0.01 & 0 & 89.88 & 91.77 & 8.13 & 0.914 \\
+\texttt{PM\_\allowbreak{}P0106} & PM & 1,222 & 31.85 & 32.14 & PM & 0.01 & 0 & 20.40 & 7.60 & 24.25 & 0.266 \\
+\texttt{PM\_\allowbreak{}P0161} & PM & 0 & 13.82 & 13.82 & PM & 0.01 & 0 & 5.20 & 0.81 & 13.01 & 0.417 \\
+\texttt{PM\_\allowbreak{}P0195} & PM & 2,592 & 81.34 & 82.38 & DM & 0.01 & 0 & 63.83 & 66.65 & 14.69 & 0.825 \\
+\texttt{PM\_\allowbreak{}P0209} & PM & 0 & 97.18 & 97.18 & PM & 0.00 & 0 & 72.71 & 56.00 & 41.18 & 0.831 \\
+\texttt{PM\_\allowbreak{}P0213} & PM & 1,107 & 60.82 & 61.23 & PM & 0.00 & 0 & 8.87 & 2.74 & 58.08 & 0.194 \\
+\texttt{PM\_\allowbreak{}P0224} & PM & 92 & 6.41 & 6.41 & PM & 0.01 & 0 & 28.22 & 14.90 & 8.49 & 0.245 \\
+\texttt{PM\_\allowbreak{}P0330} & PM & 0 & 23.45 & 23.45 & PM & 0.00 & 0 & 0.31 & 0.00 & 23.45 & 0.020 \\
+\texttt{PM\_\allowbreak{}P0356} & PM & 926 & 65.66 & 65.97 & PM & 0.00 & 0 & 54.84 & 34.18 & 31.48 & 0.735 \\
+\texttt{PM\_\allowbreak{}P0386} & PM & 941 & 99.20 & 99.86 & BLS & 0.03 & 0 & 95.75 & 87.74 & 11.46 & 0.972 \\
+\texttt{PM\_\allowbreak{}P0392} & PM & 0 & 86.34 & 86.34 & MD & 0.02 & 0 & 86.98 & 88.88 & 2.54 & 0.905 \\
+\end{longtable}
+\end{singlespace}
+
+\FloatBarrier
+\section{Locked Feasibility Cohort (\texttt{Test-35}, $N=35$)}
+\label{app:sec_test35_ledger}
+
+Table~\ref{tab:app_test35_all} prints all 35 locked feasibility evaluations generated by Phase~II \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MobileNetV2} (Pipeline~\texttt{B\_\allowbreak{}yolo200} with zero-overlap \texttt{Cluster-Dedup ResNet-50} routing) alongside native three-layer foreground pixel counts.
+
+\begin{singlespace}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{longtable}{@{} l c r r r c c c r r r c @{}}
+  \caption{Image-by-Image Locked Feasibility Evaluation (\texttt{Test-35}, $N=35$, \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} Pipeline~\texttt{B\_\allowbreak{}yolo200})}
+  \label{tab:app_test35_all} \\
+  \toprule
+  \textbf{Image ID} & \textbf{Cls} & \textbf{Leaf Px} & \textbf{Lesion Px} & \textbf{GT Std} & \textbf{R50} & \textbf{$p_{\mathrm{HL}}$} & \textbf{Gate} & \textbf{Raw} & \textbf{Cal+G} & \textbf{|Err|} & \textbf{Dice} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{12}{@{}l}{\small\textit{Table~\ref{tab:app_test35_all} continued from previous page}} \\
+  \toprule
+  \textbf{Image ID} & \textbf{Cls} & \textbf{Leaf Px} & \textbf{Lesion Px} & \textbf{GT Std} & \textbf{R50} & \textbf{$p_{\mathrm{HL}}$} & \textbf{Gate} & \textbf{Raw} & \textbf{Cal+G} & \textbf{|Err|} & \textbf{Dice} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{12}{r@{}}{\small\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+\texttt{BLS\_\allowbreak{}0058} & BLS & 203,859 & 694 & 0.34 & HL & 0.79 & 0 & 5.91 & 0.33 & 0.01 & 0.096 \\
+\texttt{BLS\_\allowbreak{}0078} & BLS & 225,333 & 11,455 & 5.08 & DM & 0.03 & 0 & 31.03 & 33.26 & 28.17 & 0.210 \\
+\texttt{BLS\_\allowbreak{}0226} & BLS & 224,194 & 75,026 & 33.46 & BLS & 0.00 & 0 & 77.24 & 53.82 & 20.36 & 0.554 \\
+\texttt{BLS\_\allowbreak{}0233} & BLS & 271,045 & 95,036 & 35.06 & BLS & 0.00 & 0 & 85.52 & 65.88 & 30.82 & 0.558 \\
+\texttt{BLS\_\allowbreak{}0262} & BLS & 234,765 & 3,912 & 1.67 & BLS & 0.02 & 0 & 8.68 & 0.51 & 1.16 & 0.125 \\
+\texttt{BLS\_\allowbreak{}0263} & BLS & 174,423 & 17,167 & 9.84 & BLS & 0.04 & 0 & 45.02 & 35.01 & 25.17 & 0.264 \\
+\texttt{BLS\_\allowbreak{}0272} & BLS & 163,693 & 35,386 & 21.62 & DM & 0.01 & 0 & 42.96 & 45.59 & 23.98 & 0.449 \\
+\texttt{DM\_\allowbreak{}0001} & DM & 173,484 & 55,785 & 32.16 & DM & 0.00 & 0 & 65.57 & 66.67 & 34.51 & 0.518 \\
+\texttt{DM\_\allowbreak{}0016} & DM & 184,939 & 97,797 & 52.88 & DM & 0.01 & 0 & 75.99 & 77.66 & 24.78 & 0.741 \\
+\texttt{DM\_\allowbreak{}0058} & DM & 107,316 & 101,697 & 94.76 & DM & 0.01 & 0 & 74.42 & 76.04 & 18.72 & 0.847 \\
+\texttt{DM\_\allowbreak{}0078} & DM & 282,567 & 200,294 & 70.88 & DM & 0.00 & 0 & 63.26 & 64.73 & 6.15 & 0.883 \\
+\texttt{DM\_\allowbreak{}0114} & DM & 150,536 & 65,134 & 43.27 & DM & 0.01 & 0 & 83.64 & 85.27 & 42.01 & 0.627 \\
+\texttt{DM\_\allowbreak{}0233} & DM & 167,062 & 52,058 & 31.16 & DM & 0.00 & 0 & 71.18 & 73.57 & 42.41 & 0.500 \\
+\texttt{DM\_\allowbreak{}0392} & DM & 217,595 & 116,252 & 53.43 & DM & 0.01 & 0 & 60.86 & 62.50 & 9.07 & 0.813 \\
+\texttt{HL\_\allowbreak{}0001} & HL & 135,664 & 0 & 0.00 & HL & 0.56 & 0 & 50.95 & 8.32 & 8.32 & 0.000 \\
+\texttt{HL\_\allowbreak{}0016} & HL & 130,107 & 0 & 0.00 & HL & 0.90 & 1 & 0.03 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}0058} & HL & 173,308 & 0 & 0.00 & HL & 0.91 & 1 & 0.28 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}0117} & HL & 290,281 & 0 & 0.00 & HL & 1.00 & 1 & 0.02 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}0159} & HL & 270,515 & 0 & 0.00 & HL & 0.98 & 1 & 0.04 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}0396} & HL & 183,375 & 0 & 0.00 & HL & 0.99 & 1 & 0.00 & 0.00 & 0.00 & 0.000 \\
+\texttt{HL\_\allowbreak{}0397} & HL & 256,827 & 0 & 0.00 & HL & 0.98 & 1 & 0.00 & 0.00 & 0.00 & 1.000 \\
+\texttt{MD\_\allowbreak{}0105} & MD & 246,948 & 226,236 & 91.61 & MD & 0.01 & 0 & 62.11 & 64.61 & 27.01 & 0.807 \\
+\texttt{MD\_\allowbreak{}0115} & MD & 241,196 & 230,337 & 95.50 & MD & 0.00 & 0 & 81.05 & 81.92 & 13.58 & 0.964 \\
+\texttt{MD\_\allowbreak{}0226} & MD & 404,764 & 382,898 & 94.60 & MD & 0.00 & 0 & 73.52 & 75.50 & 19.10 & 0.901 \\
+\texttt{MD\_\allowbreak{}0263} & MD & 333,217 & 313,448 & 94.07 & MD & 0.01 & 0 & 82.55 & 84.93 & 9.14 & 0.911 \\
+\texttt{MD\_\allowbreak{}0272} & MD & 165,235 & 159,440 & 96.49 & MD & 0.01 & 0 & 93.70 & 94.58 & 1.91 & 0.969 \\
+\texttt{MD\_\allowbreak{}0396} & MD & 145,137 & 43,806 & 30.18 & MD & 0.02 & 0 & 88.36 & 89.94 & 59.76 & 0.456 \\
+\texttt{MD\_\allowbreak{}0397} & MD & 214,252 & 186,739 & 87.16 & MD & 0.00 & 0 & 51.26 & 53.86 & 33.30 & 0.682 \\
+\texttt{PM\_\allowbreak{}0058} & PM & 74,156 & 11,396 & 15.37 & PM & 0.01 & 0 & 53.75 & 39.80 & 24.43 & 0.252 \\
+\texttt{PM\_\allowbreak{}0078} & PM & 206,755 & 461 & 0.22 & PM & 0.00 & 0 & 4.62 & 0.24 & 0.01 & 0.025 \\
+\texttt{PM\_\allowbreak{}0114} & PM & 153,739 & 69,094 & 44.94 & PM & 0.00 & 0 & 72.66 & 60.41 & 15.47 & 0.466 \\
+\texttt{PM\_\allowbreak{}0115} & PM & 204,824 & 2,495 & 1.22 & PM & 0.00 & 0 & 44.42 & 28.66 & 27.44 & 0.028 \\
+\texttt{PM\_\allowbreak{}0117} & PM & 210,116 & 4,964 & 2.36 & BLS & 0.00 & 0 & 24.96 & 8.66 & 6.30 & 0.119 \\
+\texttt{PM\_\allowbreak{}0343} & PM & 102,049 & 25,236 & 24.73 & PM & 0.00 & 0 & 23.84 & 10.96 & 13.77 & 0.610 \\
+\texttt{PM\_\allowbreak{}0397} & PM & 292,839 & 22,474 & 7.67 & PM & 0.10 & 0 & 5.71 & 1.47 & 6.21 & 0.742 \\
+\end{longtable}
+\end{singlespace}
+
+\FloatBarrier
+\chapter{Hyperparameters, Parameter Tensor Audit, and Run Registry}
+\label{app:hyperparams}
+
+Table~\ref{tab:app_hparams} consolidates finalized training settings across all three diagnostic stages under PyTorch deterministic seed~42, while Table~\ref{tab:app_dualtask_params} and Table~\ref{tab:app_run_log} document exact layer tensor budgets and the chronological experimental run log.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unified Training Hyperparameter Specification Across Diagnostic Pipeline Stages}
+  \label{tab:app_hparams}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{p{3.4cm} p{2.7cm} p{2.8cm} p{4.6cm}}
+    \toprule
+    \textbf{Component} & \textbf{Input / Batch} & \textbf{Optimizer / LR} & \textbf{Loss / Schedule / Precision} \\
+    \midrule
+    Stage-0 Baselines (R001--R006) & $224^2$ ($299^2$), $B=8$--$10$ & Adam, $\mathrm{lr}=10^{-5}$, $\mathrm{wd}=10^{-4}$ & Cross-Entropy, StepLR ($\gamma=0.1/5$\,ep), 50\,epochs \\
+    Stage-0 \texttt{Cluster-Dedup} & $224^2$, $B=32$ & Adam, $\mathrm{lr}=10^{-5}$, $\mathrm{wd}=10^{-4}$ & Cross-Entropy, StepLR ($\gamma=0.1/5$\,ep), 50\,epochs, no leak \\
+    Stage-0 \texttt{Excl-35} & $224^2$, $B=16$ & AdamW, $\mathrm{lr}=10^{-4}$, $\mathrm{wd}=10^{-4}$ & Cross-Entropy, CosineAnnealing, 50\,epochs \\
+    Stage-1 \texttt{YOLO11n\_\allowbreak{}200} & $640 \times 640$ & Ultralytics default & 5-fold tight bbox CV, conf $\tau_{\mathrm{det}}=0.25$ \\
+    Stage-2 Phase~I Seg. & $512 \times 384$, $B=8$ & AdamW, $\mathrm{lr}=3\times 10^{-4}$, $\mathrm{wd}=10^{-4}$ & Leaf(BCE+Dice) $+ 2.5$\,Les(Focal$_{0.8,2}$+Dice), 20\,ep, AMP \\
+    Stage-2 Phase~II Seg. & $512 \times 512$ (4\% pad), $B=8$ & AdamW, $\mathrm{lr}=3\times 10^{-4}$, $\mathrm{wd}=10^{-4}$ & Exact dual/sep parity, H/V-flip ($p{=}0.5$), 20\,ep, H-flip TTA \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Module Parameter and State-Tensor Allocation of \texttt{DualTaskUNet\_\allowbreak{}Scratch} ($31,037,698$ Params, $120$ Tensors)}
+  \label{tab:app_dualtask_params}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llcc}
+    \toprule
+    \textbf{Architectural Block} & \textbf{Layer Configuration} & \textbf{Channel Mapping} & \textbf{Param Role} \\
+    \midrule
+    \texttt{enc1} & $2 \times (\mathrm{Conv3{\times}3} + \mathrm{BN2d} + \mathrm{ReLU})$ & $3 \rightarrow 64$ & Low-level edge extraction \\
+    \texttt{enc2} & MaxPool2$\times$2 + \texttt{ConvBlock} & $64 \rightarrow 128$ & Fine speck/vein texture \\
+    \texttt{enc3} & MaxPool2$\times$2 + \texttt{ConvBlock} & $128 \rightarrow 256$ & Lesion halo aggregation \\
+    \texttt{enc4} & MaxPool2$\times$2 + \texttt{ConvBlock} & $256 \rightarrow 512$ & Leaf-sector context \\
+    \texttt{bottleneck} & MaxPool2$\times$2 + \texttt{ConvBlock} & $512 \rightarrow 1024$ & Global crop semantics (14.16M$^\dagger$) \\
+    \texttt{up4} + \texttt{dec4} & ConvT2$\times$2 + SkipCat + \texttt{ConvBlock} & $1024 \rightarrow 512$ & Coarse spatial reconstruction \\
+    \texttt{up3} + \texttt{dec3} & ConvT2$\times$2 + SkipCat + \texttt{ConvBlock} & $512 \rightarrow 256$ & Regional symptom delineation \\
+    \texttt{up2} + \texttt{dec2} & ConvT2$\times$2 + SkipCat + \texttt{ConvBlock} & $256 \rightarrow 128$ & Blade-contour sharpening \\
+    \texttt{up1} + \texttt{dec1} & ConvT2$\times$2 + SkipCat + \texttt{ConvBlock} & $128 \rightarrow 64$ & Pixel-level boundary recovery \\
+    \texttt{head\_\allowbreak{}leaf}, \texttt{head\_\allowbreak{}lesion} & Parallel $1 \times 1$ Linear Conv2d & $64 \rightarrow 1$ (each) & Decoupled leaf / lesion logits (130) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\footnotesize $^\dagger$ Bottleneck convolutions ($512 \times 1024 + 1024 \times 1024$ kernels) account for 45.6\% of total model weights.} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chronological Experimental Run Registry (\texttt{run\_\allowbreak{}log.csv} Runs R001--R011 Plus Phase~II Extensions)}
+  \label{tab:app_run_log}
+  \small
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llccccp{4.3cm}}
+    \toprule
+    \textbf{Run ID} & \textbf{Model / Milestone} & \textbf{Input} & \textbf{Epochs} & \textbf{Params} & \textbf{Outcome} & \textbf{Scientific Methodological Role} \\
+    \midrule
+    R001 & \texttt{ResNet-50} (Khandaker) & $299^2$ & 50 & 23.52M & 88.0\% acc & Replicated baseline (Track A) \\
+    R002 & \texttt{DenseNet-121} (Khaldi) & $224^2$ & 50 & 6.96M & 83.5\% acc & Replicated baseline (Track A) \\
+    R003 & \texttt{DenseNet-121} (Gakhar) & $224^2$ & 50 & 6.96M & 80.5\% acc & 70/20/10 split replication \\
+    R004 & \texttt{DualFusion-CBAM} & $224^2$ & 50 & 17.70M & 85.0\% acc & Attention-fusion baseline \\
+    R005 & \texttt{MobileNetV3-Large} & $224^2$ & 50 & 4.21M & 84.5\% acc & Mobile-weight baseline \\
+    R006 & \texttt{ResNet-50} (Kumar) & $224^2$ & 50 & 23.52M & 85.5\% acc & Standardized 80/10/10 reference \\
+    R007--R010 & Early 256$^2$ Pilot Masks & $256^2$ & 20 & 3.20--31.04M & Superseded & Surfaced BLS $<5$\,px blur problem \\
+    R011 & \texttt{ResNet-50 (Excl-35)} & $224^2$ & 50 & 23.52M & 83.25\% acc & First zero-overlap \texttt{Test-35} gate \\
+    Ph-I CV5 & 4 Seg Models (\texttt{Pilot-100}) & $512{\times}384$ & 20 & 4.38--48.87M & 5.89--8.30\,pp & Surfaced init confound \& box prior \\
+    Ph-II Det & \texttt{YOLO11n\_\allowbreak{}200} (Tight) & $640^2$ & CV5 & 2.60M & 0.944 IoU & Fixed full-frame collapse ($35.3$\,ms) \\
+    Ph-II Cls & \texttt{ResNet-50 Dedup} & $224^2$ & 50 & 23.52M & 88.00\% blind & 1,882 zero-leak gate (\texttt{Prosp-50}) \\
+    Ph-II Seg & 4 Models (\texttt{C200} / \texttt{P100}) & $512^2$ & 20 & 4.38--24.44M & 15.45\,pp MAE & Final blind \texttt{Prosp-50} benchmark \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\section{Five-Fold Cross-Validation Class Balance and Per-Fold Metrics}
+\label{app:sec_cv5_splits}
+
+To enable deterministic replication of both Stage-1 localization and Stage-2 segmentation folds, Table~\ref{tab:app_cv5_splits} reports the exact stratified fold balance extracted from \texttt{trainval\_\allowbreak{}200\_\allowbreak{}manifest.csv} (zero class skew and zero cohort skew across Folds 1--5), while Table~\ref{tab:app_cv5_fold_perf} lists fold-by-fold validation metrics across every evaluated Phase~II architecture.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact Five-Fold Validation Split Class and Cohort Balance (\texttt{Combined-200}, $N=200$)}
+  \label{tab:app_cv5_splits}
+  \small
+\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    \textbf{CV Fold} & \textbf{BLS} & \textbf{DM} & \textbf{HL} & \textbf{MD} & \textbf{PM} & \textbf{\texttt{Pilot-100}} & \textbf{\texttt{Multileaf-100}} & \textbf{Val Total} \\
+    \midrule
+    Fold 1 (index 0) & 8 & 8 & 8 & 8 & 8 & 20 & 20 & 40 \\
+    Fold 2 (index 1) & 8 & 8 & 8 & 8 & 8 & 20 & 20 & 40 \\
+    Fold 3 (index 2) & 8 & 8 & 8 & 8 & 8 & 20 & 20 & 40 \\
+    Fold 4 (index 3) & 8 & 8 & 8 & 8 & 8 & 20 & 20 & 40 \\
+    Fold 5 (index 4) & 8 & 8 & 8 & 8 & 8 & 20 & 20 & 40 \\
+    \midrule
+    \textbf{Corpus Total} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{100} & \textbf{100} & \textbf{200} \\
+    \bottomrule
+  \end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Complete Fold-by-Fold Internal Validation Metrics Across Phase~II Models (\texttt{cv5\_\allowbreak{}metrics.csv})}
+  \label{tab:app_cv5_fold_perf}
+  \small
+\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Model Architecture (Cohort)} & \textbf{CV Fold} & \textbf{Leaf Dice} & \textbf{Lesion Dice (Dis)} & \textbf{Sev.\ MAE (All)} & \textbf{Sev.\ MAE (Dis)} \\
+    \midrule
+    \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} & Fold 1 & 0.8852 & 0.5900 & 11.96 & 11.96 \\
+    \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} & Fold 2 & 0.9125 & 0.6308 & 10.32 & 12.53 \\
+    \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} & Fold 3 & 0.8863 & 0.6135 & \textbf{8.40} & 10.41 \\
+    \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} & Fold 4 & 0.8981 & 0.6119 & 10.38 & 12.27 \\
+    \texttt{C200\_\allowbreak{}DeepLabV3Plus\_\allowbreak{}MV2} & Fold 5 & 0.9105 & 0.6521 & 9.43 & 11.66 \\
+    \midrule
+    \texttt{C200\_\allowbreak{}LinkNet\_\allowbreak{}ResNet18} & Fold 1 & 0.8960 & 0.6044 & 8.80 & \textbf{8.74} \\
+    \texttt{C200\_\allowbreak{}LinkNet\_\allowbreak{}ResNet18} & Fold 2 & 0.8932 & 0.6415 & 9.87 & 12.20 \\
+    \texttt{C200\_\allowbreak{}LinkNet\_\allowbreak{}ResNet18} & Fold 3 & 0.8945 & 0.6276 & \textbf{8.21} & 9.62 \\
+    \texttt{C200\_\allowbreak{}LinkNet\_\allowbreak{}ResNet18} & Fold 4 & 0.9076 & 0.5664 & 11.37 & 14.04 \\
+    \texttt{C200\_\allowbreak{}LinkNet\_\allowbreak{}ResNet18} & Fold 5 & 0.8929 & 0.6540 & 9.90 & 12.35 \\
+    \midrule
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 1 & 0.8939 & 0.6172 & 9.69 & 9.64 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 2 & 0.9047 & 0.6581 & 10.28 & 12.07 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 3 & 0.8858 & 0.6076 & 8.84 & 10.78 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 4 & 0.8926 & 0.6216 & 12.68 & 12.98 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 5 & 0.8807 & 0.6758 & 9.11 & 11.23 \\
+    \midrule
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}Scr} & Fold 1 & 0.8909 & 0.6095 & 16.67 & 15.57 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}Scr} & Fold 2 & 0.9058 & 0.6629 & 11.59 & 13.10 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}Scr} & Fold 3 & 0.8880 & 0.6321 & 14.19 & 14.78 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}Scr} & Fold 4 & 0.8989 & 0.5918 & 13.18 & 14.14 \\
+    \texttt{C200\_\allowbreak{}DualTaskUNet\_\allowbreak{}Scr} & Fold 5 & 0.8981 & 0.6880 & 12.25 & 13.45 \\
+    \midrule
+    \texttt{P100\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 1 & 0.9143 & 0.6255 & \textbf{3.92} & 4.84 \\
+    \texttt{P100\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 2 & 0.9290 & \textbf{0.7201} & 8.45 & 7.97 \\
+    \texttt{P100\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 3 & 0.9265 & 0.6050 & 4.17 & 4.78 \\
+    \texttt{P100\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 4 & \textbf{0.9392} & 0.6307 & 5.22 & \textbf{4.26} \\
+    \texttt{P100\_\allowbreak{}DualTaskUNet\_\allowbreak{}R34} & Fold 5 & 0.9264 & 0.6776 & 8.34 & 10.03 \\
+    \bottomrule
+  \end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Phase~I \texttt{Pilot-100} ($512 \times 512$) Multi-Architecture \texttt{Test-35} Summary Across Pipelines \texttt{A--C} ($N=35$)}
+  \label{tab:app_p100_512_test35}
+  \small
+\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llccccccc}
+    \toprule
+    \textbf{Architecture (\texttt{Pilot-100})} & \textbf{Pipeline} & \textbf{Fold-Mean} & \textbf{Ens.\ Raw} & \textbf{Ens.\ Cal} & \textbf{Raw Bias} & \textbf{$R^2$ Raw} & \textbf{$R^2$ Cal} & \textbf{Les.\ Dice} \\
+    \midrule
+    \texttt{DualTaskUNet\_\allowbreak{}ResNet34} & \texttt{A\_\allowbreak{}full} & \textbf{19.94} & \textbf{19.97} & 18.44 & \textbf{-0.71} & \textbf{0.4548} & 0.5027 & 0.4434 \\
+    \texttt{DualTaskUNet\_\allowbreak{}ResNet34} & \texttt{B\_\allowbreak{}yolo200} & 22.21 & 22.52 & 20.80 & +7.45 & 0.3675 & 0.4542 & 0.4311 \\
+    \texttt{DualTaskUNet\_\allowbreak{}ResNet34} & \texttt{C\_\allowbreak{}oracle} & 22.10 & 22.23 & 20.41 & +6.97 & 0.3795 & 0.4679 & 0.4020 \\
+    \midrule
+    \texttt{DualTaskUNet\_\allowbreak{}Scratch} & \texttt{A\_\allowbreak{}full} & 22.69 & 22.25 & \textbf{17.98} & +4.00 & 0.4089 & \textbf{0.5422} & 0.3452 \\
+    \texttt{DualTaskUNet\_\allowbreak{}Scratch} & \texttt{B\_\allowbreak{}yolo200} & 23.09 & 22.91 & 18.88 & +9.47 & 0.3940 & 0.5361 & 0.3738 \\
+    \texttt{DualTaskUNet\_\allowbreak{}Scratch} & \texttt{C\_\allowbreak{}oracle} & 23.32 & 23.02 & 18.91 & +9.34 & 0.3923 & 0.5385 & 0.3720 \\
+    \midrule
+    \texttt{DeepLabV3Plus\_\allowbreak{}MV2} & \texttt{A\_\allowbreak{}full} & 21.67 & 21.74 & 18.89 & +2.43 & 0.3107 & 0.4521 & 0.4933 \\
+    \texttt{DeepLabV3Plus\_\allowbreak{}MV2} & \texttt{B\_\allowbreak{}yolo200} & 22.68 & 22.62 & 18.54 & +8.12 & 0.3148 & 0.5314 & \textbf{0.5190} \\
+    \texttt{DeepLabV3Plus\_\allowbreak{}MV2} & \texttt{C\_\allowbreak{}oracle} & 22.59 & 22.43 & 18.46 & +7.80 & 0.3271 & 0.5378 & 0.4900 \\
+    \midrule
+    \texttt{LinkNet\_\allowbreak{}ResNet18} & \texttt{A\_\allowbreak{}full} & 20.76 & 21.30 & 19.83 & +1.13 & 0.3574 & 0.4239 & 0.4753 \\
+    \texttt{LinkNet\_\allowbreak{}ResNet18} & \texttt{B\_\allowbreak{}yolo200} & 22.15 & 22.66 & 20.90 & +7.52 & 0.3600 & 0.4417 & 0.4034 \\
+    \texttt{LinkNet\_\allowbreak{}ResNet18} & \texttt{C\_\allowbreak{}oracle} & 22.13 & 22.45 & 20.71 & +7.16 & 0.3687 & 0.4495 & 0.4021 \\
+    \bottomrule
+  \end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htb]
+  \centering
+  \caption{Stage-1 \texttt{YOLO11n\_\allowbreak{}200} Per-Class Bounding-Box IoU and Area Ratios on \texttt{Test-35} and \texttt{Prosp-50}}
+  \label{tab:app_yolo_class_iou}
+  \small
+\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \textbf{Cohort} & \textbf{Class} & \textbf{5-Fold Passes ($N$)} & \textbf{Mean IoU $\pm$ SD} & \textbf{Min IoU} & \textbf{IoU $\ge 0.90$} & \textbf{Pred Area} & \textbf{GT Area} \\
+    \midrule
+    \texttt{Test-35} & BLS & 35 & $0.9531 \pm 0.0637$ & 0.6940 & 32 / 35 & 0.6725 & 0.6740 \\
+    \texttt{Test-35} & DM & 35 & $0.9656 \pm 0.0126$ & 0.9284 & 35 / 35 & 0.5345 & 0.5493 \\
+    \texttt{Test-35} & HL & 35 & $0.9589 \pm 0.0213$ & 0.8653 & 34 / 35 & 0.6291 & 0.6435 \\
+    \texttt{Test-35} & MD & 35 & $0.9173 \pm 0.1088$ & 0.5224 & 28 / 35 & 0.7576 & 0.7328 \\
+    \texttt{Test-35} & PM & 35 & $\mathbf{0.9695 \pm 0.0127}$ & \textbf{0.9403} & \textbf{35 / 35} & 0.5549 & 0.5635 \\
+    \midrule
+    \texttt{Prosp-50} & BLS & 50 & $0.9424 \pm 0.0836$ & 0.6684 & 43 / 50 & 0.7020 & 0.6854 \\
+    \texttt{Prosp-50} & DM & 50 & $0.9579 \pm 0.0306$ & 0.8169 & 47 / 50 & 0.7012 & 0.7104 \\
+    \texttt{Prosp-50} & HL & 50 & $\mathbf{0.9592 \pm 0.0243}$ & \textbf{0.8680} & \textbf{48 / 50} & 0.7754 & 0.8026 \\
+    \texttt{Prosp-50} & MD & 50 & $0.9091 \pm 0.0813$ & 0.6982 & 36 / 50 & 0.6723 & 0.6715 \\
+    \texttt{Prosp-50} & PM & 50 & $0.9530 \pm 0.0334$ & 0.8236 & 46 / 50 & 0.5849 & 0.6056 \\
+    \bottomrule
+  \end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Reproducibility Artifacts and Deterministic Execution Protocol}
+\label{app:sec_repro}
+
+All experimental runs across Phases~I and~II locked stochastic pseudorandom generators (\texttt{SEED = 42}) across Python \texttt{random}, NumPy, and PyTorch CUDA backends while logging explicit SHA/MD5 file digests and per-image prediction ledgers. Table~\ref{tab:app_repro_artifacts} inventories the primary Colab notebooks, dataset manifests, and locked result bundles backing every figure and statistical test reported in this thesis.
+
+\begin{table}[htb]
+  \centering
+  \caption{Verification Artifacts, Manifests, and Result Bundles Backing Quantitative Claims}
+  \label{tab:app_repro_artifacts}
+  \small
+\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llp{5.8cm}}
+    \toprule
+    \textbf{Artifact / Script} & \textbf{Pipeline Scope} & \textbf{Primary Reproducible Outputs} \\
+    \midrule
+    \texttt{dataset\_\allowbreak{}hygiene\_\allowbreak{}audit\_\allowbreak{}2000.csv} & Data Curation & 2,000 MD5 hashes, 1,970 pHash clusters, 8 quarantine flags \\
+    \texttt{manifest\_\allowbreak{}200\_\allowbreak{}audit.csv} & Canopy Audit & 200-image 10-criterion clutter scores (84.0\% multi-leaf) \\
+    \texttt{resnet50\_\allowbreak{}cluster\_\allowbreak{}dedup\_\allowbreak{}colab.ipynb} & Stage-0 Gate & Zero-overlap 1,882-image split, Test-187/35/50 posteriors \\
+    \texttt{yolo11n\_\allowbreak{}200\_\allowbreak{}colab.ipynb} & Stage-1 Detector & 5-fold CV5 weights, Test-35 ($0.953$) \& Prosp-50 ($0.944$) boxes \\
+    \texttt{seg\_\allowbreak{}cropped\_\allowbreak{}512\_\allowbreak{}colab.ipynb} & Stage-2 Models & Aspect-safe $512^2$ training across 4 architectures (CV5) \\
+    \texttt{final\_\allowbreak{}step4\_\allowbreak{}5\_\allowbreak{}colab.ipynb} & End-to-End Test & OOF calibration, Pipelines A--D, Holm tests, Prosp-50 ledgers \\
+    \bottomrule
+  \end{tabular}
+\end{adjustbox}
+\end{table}

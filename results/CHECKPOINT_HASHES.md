@@ -1,6 +1,6 @@
 # Trained Model Checkpoint SHA-256 Checksums
 
-Total checkpoints verified: **49** (weights excluded from Git tracking via `.gitignore`; verify exact binary match locally using this manifest).
+This manifest records **49 checkpoint entries** (relative paths, roles, sizes, and SHA-256 values) from the experiment artifacts. The weight binaries are not included in this repository, so the hashes cannot be re-verified against local files here; use them to check an authorized external copy.
 
 | Relative Path | Role | Size (MB) | SHA-256 |
 | --- | --- | ---: | --- |
