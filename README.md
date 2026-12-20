@@ -6,7 +6,7 @@
 
 Research code and data artifacts for **"Lesion-Centric Multi-Task Learning for Automated Localization, Segmentation, and Severity Assessment of Pumpkin Leaf Diseases."** The project evaluates a leakage-controlled pipeline for target-leaf localization, pixel-level lesion segmentation, and continuous disease-severity estimation in open-field pumpkin images.
 
-The final thesis, its LaTeX source, the research manuscript and source, and the defense slides are indexed in [`docs/README.md`](docs/README.md). The manuscript is a pre-submission draft; it has not been submitted or published.
+The final thesis, its LaTeX source, the defense slides, and availability notes are indexed in [`docs/README.md`](docs/README.md). The research manuscript is not currently stored in this repository; its planned venue and submission status are documented there.
 
 ## Dataset and evaluation at a glance
 
@@ -75,7 +75,7 @@ The notebooks were developed for GPU/Colab workflows. Review each notebook's con
 
 ## Model weights, demo, and publication status
 
-- Trained weight binaries are **not included** in this repository, and no working public download link was provided with the staged materials. [`checkpoints/README.md`](checkpoints/README.md) explains the current status; [`results/CHECKPOINT_HASHES.md`](results/CHECKPOINT_HASHES.md) records checkpoint metadata and hashes, not downloadable models.
+- Trained weight binaries are **not included** in this repository. The [`checkpoint guide`](checkpoints/README.md) links to the supplied Google Drive folders for weights, severity-pipeline outputs, and run artifacts; Drive access depends on the folder's sharing permissions. [`results/CHECKPOINT_HASHES.md`](results/CHECKPOINT_HASHES.md) records expected checkpoint metadata and hashes.
 - This repository contains research notebooks and scripts, not a packaged or deployed end-user application.
 - The manuscript identifies the *Journal of Plant Physiology* as a planned venue after the thesis defense. It has not yet been submitted or published.
 

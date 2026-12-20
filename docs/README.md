@@ -9,9 +9,7 @@ This folder collects the final thesis deliverables and their editable source. So
 
 ## Research manuscript
 
-- [Research manuscript PDF](manuscript/research_manuscript.pdf) — 10-page pre-submission draft.
-- [Manuscript LaTeX source](manuscript/latex/) — source matching the supplied PDF.
-- Planned venue: *Journal of Plant Physiology*. The manuscript has not been submitted or published.
+The manuscript PDF and LaTeX source are not currently stored in this repository. The planned venue is *Journal of Plant Physiology*; the manuscript has not been submitted or published.
 
 ## Defense and diagrams
 
@@ -23,4 +21,4 @@ This folder collects the final thesis deliverables and their editable source. So
 
 Training and evaluation code is in [`../notebooks/`](../notebooks/) and [`../scripts/`](../scripts/). Dataset source and split documentation is in [`../data/README.md`](../data/README.md).
 
-Trained model binaries are not included and no public download link was supplied. The hash list in [`../results/CHECKPOINT_HASHES.md`](../results/CHECKPOINT_HASHES.md) is not a substitute for the weights. This repository does not contain a packaged or deployed demo.
+Trained model binaries are not included in GitHub. Google Drive links for the checkpoint weights and run artifacts are listed in [`../checkpoints/README.md`](../checkpoints/README.md); access depends on the folders' sharing permissions. The hash list in [`../results/CHECKPOINT_HASHES.md`](../results/CHECKPOINT_HASHES.md) is for integrity checks and is not a substitute for the weights. This repository does not contain a packaged or deployed demo.
